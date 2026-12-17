@@ -1,0 +1,22 @@
+# Cartelle locali / backup
+_old/
+
+# File temporanei generati in locale
+*.txt
+*.log
+*.tmp
+*.bak
+
+# File di sistema (Windows / macOS / Linux)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# Configurazioni editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
