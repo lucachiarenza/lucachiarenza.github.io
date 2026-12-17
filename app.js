@@ -1,4 +1,4 @@
-/* Main Application Logic - Luca Chiarenza Portfolio */
+/* Main Application Logic - Luca Chiarenza Portfolio */ 
 
 const currentYearEl = document.getElementById('currentYear');
 if (currentYearEl) {
