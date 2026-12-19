@@ -221,7 +221,7 @@
       'exp.tecn.date': 'Novembre 1999 – Novembre 2002',
       'exp.tecn.company': 'Studio Tecnia sas dell\'Ing. Alfio Finocchiaro • Catania',
       'exp.tecn.b1': 'Sviluppo applicativi desktop e web orientati al business management e B2B.',
-	  'exp.tecn.b2': 'Sviluppo software gestionali per punti vendita e terminali MSI.',
+      'exp.tecn.b2': 'Sviluppo software gestionali per punti vendita e terminali MSI.',
       'exp.aren.role': 'AutoCAD Designer',
       'exp.aren.date': 'Dicembre 1997 – Giugno 1999',
       'exp.aren.company': 'Studio Architetto Arena Matteo • Catania',
@@ -280,7 +280,6 @@
       'top.title': 'Torna in alto (TOP)',
       'toast.copied': 'Email copiata negli appunti!'
     },
-
     en: {
       'meta.title': 'Luca Chiarenza | Full Stack Developer & Analyst, .NET & AI Solutions Architect',
       'meta.desc': 'Professional portfolio of Luca Chiarenza — Over 25 years of experience in enterprise software architectures, .NET ecosystem, Full Stack Development, industrial automation, and Agentic AI.',

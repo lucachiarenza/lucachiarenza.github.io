@@ -142,12 +142,16 @@ function syncAckButtonStyle(ack) {
 
 function setPrivacyAcknowledged(ack) {
   privacyAcknowledged = Boolean(ack);
+  if (window.lcOtpGuard && typeof window.lcOtpGuard.sync === 'function') {
+    window.lcOtpGuard.sync();
+  } else if (submitBtn) {
+    submitBtn.disabled = !privacyAcknowledged;
+  }
   if (privacyAckCheckbox) {
     privacyAckCheckbox.checked = privacyAcknowledged;
     privacyAckCheckbox.setAttribute('aria-checked', privacyAcknowledged ? 'true' : 'false');
   }
   syncAckButtonStyle(privacyAcknowledged);
-  syncSubmitButtonState();
 }
 
 function clearFieldErrors() {
@@ -302,16 +306,17 @@ if (contactForm && submitBtn) {
       return;
     }
 
-    if (!isCaptchaValid()) {
-      if (turnstileWidgetEl) turnstileWidgetEl.classList.add('is-invalid');
+    if (!window.lcOtpGuard || !window.lcOtpGuard.isValid()) {
+      const otpInputEl = document.getElementById('otpInput');
+      markFieldInvalid(otpInputEl);
       const errMsg = getI18nText(
-        'contact.form.errCaptcha',
-        'Completa la verifica CAPTCHA per attivare l\'invio.'
+        'contact.form.errOtp',
+        'Inserisci il codice OTP a 6 cifre valido prima di inviare.'
       );
       statusEl.textContent = '';
       statusEl.className = 'form-status-msg';
       showToast(errMsg, 'error', 4500);
-      syncSubmitButtonState();
+      if (otpInputEl) otpInputEl.focus();
       return;
     }
 
@@ -328,12 +333,10 @@ if (contactForm && submitBtn) {
       replyto: email,
       telefono: phone,
       messaggio: message,
-      'cf-turnstile-response': turnstileToken,
       botcheck: botcheckInput ? botcheckInput.checked : false
     };
 
     const originalBtnText = submitBtn.textContent;
-    submitBtn.dataset.sending = 'true';
     submitBtn.disabled = true;
     submitBtn.textContent = getI18nText('contact.form.sending', 'Invio in corso...');
     statusEl.textContent = '';
@@ -359,9 +362,9 @@ if (contactForm && submitBtn) {
         if (contactSubjectInput) {
           contactSubjectInput.value = getI18nText('contact.form.subjectValue', 'Richiesta informazioni');
         }
-        turnstileToken = '';
-        turnstileExpiredOrError = false;
-        renderOrRefreshTurnstile(true);
+        if (window.lcOtpGuard && typeof window.lcOtpGuard.resetInput === 'function') {
+          window.lcOtpGuard.resetInput();
+        }
         setPrivacyAcknowledged(true);
       } else {
         throw new Error(result.message || 'Errore durante l\'invio.');
@@ -374,11 +377,9 @@ if (contactForm && submitBtn) {
       statusEl.textContent = errMsg;
       statusEl.classList.add('is-error');
       showToast(errMsg, 'error', 4800);
-      renderOrRefreshTurnstile(true);
+      submitBtn.disabled = !privacyAcknowledged;
     } finally {
-      submitBtn.dataset.sending = 'false';
       submitBtn.textContent = originalBtnText;
-      syncSubmitButtonState();
     }
   });
 }
@@ -507,9 +508,22 @@ document.addEventListener('keydown', (e) => {
     Object.keys(groups).forEach(gKey => {
       const grp = groups[gKey];
       const wrap = document.createElement('div');
+      wrap.className = 'matrix-group-card';
+
+      const header = document.createElement('div');
+      header.className = 'matrix-group-header';
+
       const title = document.createElement('div');
       title.className = 'matrix-group-title';
       title.textContent = grp.title;
+
+      const countBadge = document.createElement('span');
+      countBadge.className = 'matrix-group-count';
+      countBadge.textContent = String(grp.items.length);
+
+      header.appendChild(title);
+      header.appendChild(countBadge);
+
       const badges = document.createElement('div');
       badges.className = 'matrix-badges';
 
@@ -518,6 +532,7 @@ document.addEventListener('keydown', (e) => {
         btn.type = 'button';
         btn.className = 'matrix-skill-btn' + (selectedSkill === skill.label ? ' active' : '');
         btn.textContent = skill.label;
+        btn.setAttribute('aria-pressed', selectedSkill === skill.label ? 'true' : 'false');
         btn.addEventListener('click', () => {
           selectedSkill = (selectedSkill === skill.label) ? null : skill.label;
           applySkillHighlight();
@@ -526,7 +541,7 @@ document.addEventListener('keydown', (e) => {
         badges.appendChild(btn);
       });
 
-      wrap.appendChild(title);
+      wrap.appendChild(header);
       wrap.appendChild(badges);
       matrixGroupsEl.appendChild(wrap);
     });
@@ -618,184 +633,148 @@ if (contactForm) {
   });
 }
 
-/* --- Sincronizzazione difensiva bandiere combobox lingue --- */
-window.addEventListener('DOMContentLoaded', () => {
-  const uris = window.lcI18n && window.lcI18n.flagDataUris;
-  if (!uris) return;
-  document.querySelectorAll('.lang-combo-option[data-lang]').forEach(opt => {
-    const code = opt.dataset.lang;
-    const img = opt.querySelector('img.lang-flag');
-    if (img && uris[code] && !img.getAttribute('src')) {
-      img.src = uris[code];
+
+
+
+/* --- Sistema OTP Locale (30s, stile Microsoft Authenticator, mai inviato nel payload) --- */
+(function initLocalOtpGuard() {
+  const otpProposedEl = document.getElementById('otpProposedCode');
+  const otpInputEl = document.getElementById('otpInput');
+  const otpCountdownEl = document.getElementById('otpCountdown');
+  const otpRingEl = document.getElementById('otpRingProgress');
+  const otpSecondsEl = document.getElementById('otpSeconds');
+
+  const PERIOD_SEC = 30;
+  const PERIOD_MS = PERIOD_SEC * 1000;
+  const RADIUS = 15.5;
+  const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+  if (otpRingEl) {
+    otpRingEl.style.strokeDasharray = String(CIRCUMFERENCE);
+    otpRingEl.style.strokeDashoffset = '0';
+  }
+
+  // Seed locale generato per sessione (non trasmesso al server)
+  const sessionSeed = (() => {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const buf = new Uint32Array(2);
+      window.crypto.getRandomValues(buf);
+      return `${buf[0].toString(16)}-${buf[1].toString(16)}`;
     }
-  });
-});
+    return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  })();
 
+  let epochStartMs = Date.now();
+  let currentSlot = -1;
+  let currentOtp = '';
 
-/* --- Gestione Cloudflare Turnstile (Tema, 12 Lingue, Scadenza/Timeout & Consenso Privacy) --- */
-const turnstileWidgetEl = document.getElementById('turnstileWidget');
-let turnstileToken = '';
-let turnstileWidgetId = null;
-let turnstileExpiredOrError = false;
-
-const TURNSTILE_LANG_MAP = {
-  it: 'it',
-  en: 'en',
-  fr: 'fr',
-  de: 'de',
-  es: 'es',
-  pt: 'pt',
-  ru: 'ru',
-  ro: 'ro',
-  sq: 'sq',
-  zh: 'zh-cn',
-  ja: 'ja',
-  ar: 'ar'
-};
-
-function getCurrentThemeForTurnstile() {
-  const theme = document.documentElement.getAttribute('data-theme');
-  return theme === 'light' ? 'light' : 'dark';
-}
-
-function getCurrentLangForTurnstile() {
-  const lang = (window.lcI18n && window.lcI18n.currentLang) || document.documentElement.lang || 'it';
-  return TURNSTILE_LANG_MAP[lang] || 'auto';
-}
-
-function isCaptchaValid() {
-  return Boolean(turnstileToken && !turnstileExpiredOrError);
-}
-
-function syncSubmitButtonState() {
-  if (!submitBtn) return;
-  const isSending = submitBtn.dataset.sending === 'true';
-  submitBtn.disabled = isSending || !(privacyAcknowledged && isCaptchaValid());
-}
-
-function clearTurnstileValidation() {
-  if (turnstileWidgetEl) {
-    turnstileWidgetEl.classList.remove('is-invalid');
-  }
-}
-
-function handleTurnstileSuccess(token) {
-  turnstileToken = String(token || '').trim();
-  turnstileExpiredOrError = false;
-  clearTurnstileValidation();
-  if (statusEl && statusEl.classList.contains('is-error')) {
-    statusEl.textContent = '';
-    statusEl.className = 'form-status-msg';
-  }
-  syncSubmitButtonState();
-}
-
-function handleTurnstileExpired() {
-  turnstileToken = '';
-  turnstileExpiredOrError = true;
-  syncSubmitButtonState();
-  const msg = getI18nText(
-    'contact.form.errCaptchaExpired',
-    'Verifica CAPTCHA scaduta. Completa nuovamente il controllo per inviare.'
-  );
-  if (statusEl) {
-    statusEl.textContent = msg;
-    statusEl.className = 'form-status-msg is-error';
-  }
-}
-
-function handleTurnstileTimeout() {
-  turnstileToken = '';
-  turnstileExpiredOrError = true;
-  syncSubmitButtonState();
-  const msg = getI18nText(
-    'contact.form.errCaptchaTimeout',
-    'Verifica CAPTCHA in timeout. Completa nuovamente il controllo per inviare.'
-  );
-  if (statusEl) {
-    statusEl.textContent = msg;
-    statusEl.className = 'form-status-msg is-error';
-  }
-}
-
-function handleTurnstileError() {
-  turnstileToken = '';
-  turnstileExpiredOrError = true;
-  syncSubmitButtonState();
-  const msg = getI18nText(
-    'contact.form.errCaptchaError',
-    'Errore durante la verifica CAPTCHA. Riprova.'
-  );
-  if (statusEl) {
-    statusEl.textContent = msg;
-    statusEl.className = 'form-status-msg is-error';
-  }
-}
-
-function renderOrRefreshTurnstile(forceResetOnly = false) {
-  if (!turnstileWidgetEl || !window.turnstile || typeof window.turnstile.render !== 'function') {
-    return;
-  }
-  const sitekey = (turnstileWidgetEl.dataset.sitekey || '').trim();
-  if (!sitekey || sitekey.includes('REPLACE_WITH_YOUR_SITE_KEY')) {
-    return;
+  function generateOtpForSlot(slot) {
+    const str = `${sessionSeed}:${slot}`;
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 ^= ch;
+      h1 = Math.imul(h1, 0x01000193);
+      h2 = (Math.imul(h2, 31) + ch) >>> 0;
+    }
+    const mixed = ((h1 >>> 0) ^ h2) % 1000000;
+    return String(mixed).padStart(6, '0');
   }
 
-  turnstileToken = '';
-  turnstileExpiredOrError = false;
-  syncSubmitButtonState();
+  function isOtpValid() {
+    if (!otpInputEl || !currentOtp) return false;
+    const entered = otpInputEl.value.replace(/\D/g, '').slice(0, 6);
+    return entered.length === 6 && entered === currentOtp;
+  }
 
-  try {
-    if (turnstileWidgetId !== null) {
-      if (forceResetOnly && typeof window.turnstile.reset === 'function') {
-        window.turnstile.reset(turnstileWidgetId);
-        return;
+  function syncSubmitState() {
+    if (!submitBtn) return;
+    const valid = Boolean(privacyAcknowledged) && isOtpValid();
+    submitBtn.disabled = !valid;
+
+    if (otpInputEl) {
+      const val = otpInputEl.value.trim();
+      otpInputEl.classList.remove('is-valid', 'is-invalid');
+      if (val.length === 6) {
+        otpInputEl.classList.add(val === currentOtp ? 'is-valid' : 'is-invalid');
       }
-      if (typeof window.turnstile.remove === 'function') {
-        window.turnstile.remove(turnstileWidgetId);
+    }
+  }
+
+  function resetCycleOnLoad() {
+    epochStartMs = Date.now();
+    currentSlot = -1;
+    if (otpInputEl) {
+      otpInputEl.value = '';
+      otpInputEl.classList.remove('is-valid', 'is-invalid');
+    }
+    tickOtp();
+  }
+
+  function tickOtp() {
+    const elapsedTotalMs = Math.max(0, Date.now() - epochStartMs);
+    const slot = Math.floor(elapsedTotalMs / PERIOD_MS);
+    const elapsedInSlotSec = (elapsedTotalMs % PERIOD_MS) / 1000;
+    const remainingSec = Math.max(0, Math.ceil(PERIOD_SEC - elapsedInSlotSec));
+    const progressRatio = Math.max(0, Math.min(1, (PERIOD_SEC - elapsedInSlotSec) / PERIOD_SEC));
+
+    if (slot !== currentSlot) {
+      currentSlot = slot;
+      currentOtp = generateOtpForSlot(slot);
+      if (otpProposedEl) otpProposedEl.textContent = currentOtp;
+      if (otpInputEl && otpInputEl.value.trim() !== '') {
+        otpInputEl.value = '';
       }
-      turnstileWidgetId = null;
     }
 
-    turnstileWidgetId = window.turnstile.render(turnstileWidgetEl, {
-      sitekey: sitekey,
-      theme: getCurrentThemeForTurnstile(),
-      language: getCurrentLangForTurnstile(),
-      callback: handleTurnstileSuccess,
-      'expired-callback': handleTurnstileExpired,
-      'timeout-callback': handleTurnstileTimeout,
-      'error-callback': handleTurnstileError
+    if (otpSecondsEl) {
+      otpSecondsEl.textContent = String(remainingSec);
+    }
+
+    if (otpRingEl) {
+      const offset = CIRCUMFERENCE * (1 - progressRatio);
+      otpRingEl.style.strokeDashoffset = String(offset);
+    }
+
+    if (otpCountdownEl) {
+      otpCountdownEl.classList.remove('is-warning', 'is-expired');
+      if (remainingSec <= 5 && remainingSec > 0) {
+        otpCountdownEl.classList.add('is-warning');
+      } else if (remainingSec === 0) {
+        otpCountdownEl.classList.add('is-expired');
+      }
+    }
+
+    syncSubmitState();
+  }
+
+  if (otpInputEl) {
+    otpInputEl.addEventListener('input', () => {
+      const digitsOnly = otpInputEl.value.replace(/\D/g, '').slice(0, 6);
+      if (otpInputEl.value !== digitsOnly) {
+        otpInputEl.value = digitsOnly;
+      }
+      syncSubmitState();
     });
-  } catch (e) {
-    turnstileWidgetId = null;
   }
-}
 
-function waitForTurnstileAndRender(attempts = 0) {
-  if (!turnstileWidgetEl) return;
-  if (window.turnstile && typeof window.turnstile.render === 'function') {
-    renderOrRefreshTurnstile(false);
-    return;
-  }
-  if (attempts < 60) {
-    setTimeout(() => waitForTurnstileAndRender(attempts + 1), 250);
-  }
-}
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) resetCycleOnLoad();
+  });
 
-window.lcRefreshTurnstile = function () {
-  renderOrRefreshTurnstile(false);
-};
-
-const htmlObserver = new MutationObserver((mutations) => {
-  for (const m of mutations) {
-    if (m.type === 'attributes' && (m.attributeName === 'data-theme' || m.attributeName === 'lang')) {
-      renderOrRefreshTurnstile(false);
+  window.lcOtpGuard = {
+    isValid: isOtpValid,
+    sync: syncSubmitState,
+    resetInput: () => {
+      if (otpInputEl) {
+        otpInputEl.value = '';
+        otpInputEl.classList.remove('is-valid', 'is-invalid');
+      }
+      syncSubmitState();
     }
-  }
-});
-htmlObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+  };
 
-window.addEventListener('DOMContentLoaded', () => {
-  waitForTurnstileAndRender(0);
-  syncSubmitButtonState();
-});
+  resetCycleOnLoad();
+  setInterval(tickOtp, 250);
+})();
