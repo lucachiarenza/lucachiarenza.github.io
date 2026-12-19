@@ -68,12 +68,17 @@
         <li><a href="#contatti" data-i18n="nav.contacts">Contatti</a></li>
       </ul>
       <div class="nav-actions">
+        <button type="button" class="icon-btn whatsapp-nav-btn" id="navWhatsAppBtn" data-i18n-title="nav.whatsappTitle" title="Avvia conversazione su WhatsApp" aria-label="Avvia conversazione su WhatsApp">
+          <svg class="whatsapp-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zm-8.45 18.33h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+        </button>
         <button type="button" class="lang-flag-toggle" id="langToggleBtn" data-lang-target="en" aria-label="Switch to English" title="Switch to English" data-i18n-title="nav.langToggleTitle">
           <img class="lang-flag" id="langToggleFlag" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='s'%3E%3Cpath d='M0,0 v30 h60 v-30 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23s)'%3E%3Cpath d='M0,0 v30 h60 v-30 z' fill='%23012169'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E" alt="EN" width="22" height="15" />
         </button>
-		<button class="icon-btn" id="themeToggle" data-i18n-title="nav.themeTitle" title="Cambia tema chiaro/scuro" aria-label="Cambia tema">
-		  <span id="themeIcon" aria-hidden="true">🌓</span>
-		</button>
+        <button class="icon-btn" id="themeToggle" data-i18n-title="nav.themeTitle" title="Cambia tema chiaro/scuro" aria-label="Cambia tema">
+          <span id="themeIcon" aria-hidden="true">🌓</span>
+        </button>
         <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNavDrawer" data-i18n-title="nav.menuTitle" title="Apri menu di navigazione" aria-label="Apri menu di navigazione">
           <span class="hamburger-lines" aria-hidden="true">
             <span></span>
@@ -107,8 +112,8 @@
             </div>
             <p class="hero-summary" data-i18n="hero.summary">
               Oltre <strong>25 anni di esperienza</strong> nella progettazione, analisi e sviluppo di soluzioni software desktop, web ed enterprise ad alta complessità.<br><br>
-			  Ho maturato quasi vent'anni come <strong>Senior Software Developer &amp; Analyst</strong> su piattaforme gestionali, fiscali e documentali — guidando team tecnici, formando sviluppatori junior e presidiando il supporto enterprise di secondo livello — per poi estendere le competenze alla <strong>robotica e automazione industriale</strong> (.NET, Python, Angular, React, TypeScript, Docker) e alla progettazione certificata (ProfessionAI) di <strong>sistemi RAG, AI Agents e architetture multi-agente</strong> orientati al presidio completo del ciclo di vita del software.<br><br>
-			  Ho un approccio orientato al miglioramento continuo, unito a solidità metodologica e flessibilità nell'adattamento a contesti tecnologici eterogenei, che mi consente di presidiare con efficacia l'intero ciclo di vita del software, dall'analisi dei requisiti fino al rilascio in produzione e all'evoluzione dei sistemi.
+              Ho maturato quasi vent'anni come <strong>Senior Software Developer &amp; Analyst</strong> su piattaforme gestionali, fiscali e documentali — guidando team tecnici, formando sviluppatori junior e presidiando il supporto enterprise di secondo livello — per poi estendere le competenze alla <strong>robotica e automazione industriale</strong> (.NET, Python, Angular, React, TypeScript, Docker) e alla progettazione certificata (ProfessionAI) di <strong>sistemi RAG, AI Agents e architetture multi-agente</strong> orientati al presidio completo del ciclo di vita del software.<br><br>
+              Ho un approccio orientato al miglioramento continuo, unito a solidità metodologica e flessibilità nell'adattamento a contesti tecnologici eterogenei, che mi consente di presidiare con efficacia l'intero ciclo di vita del software, dall'analisi dei requisiti fino al rilascio in produzione e all'evoluzione dei sistemi.
             </p>
           </div>
           <div class="hero-cta">
@@ -316,6 +321,18 @@
           </p>
         </div>
 
+        <div class="services-footer-bar">
+          <div class="services-footer-copy">
+            <strong data-i18n="srv.bar.title">Modalità di collaborazione flessibili</strong>
+            <span data-i18n="srv.bar.desc">Consulenza mirata, sviluppo a progetto o affiancamento continuativo.</span>
+          </div>
+          <button type="button" class="icon-btn whatsapp-nav-btn services-whatsapp-btn" id="servicesGeneralCta" data-i18n-title="nav.whatsappTitle" title="Avvia conversazione su WhatsApp" aria-label="Avvia conversazione su WhatsApp">
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zm-8.45 18.33h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+          </button>
+        </div>
+
         <div class="services-grid">
           <article class="service-card">
             <div class="service-card-top">
@@ -367,7 +384,7 @@
             </div>
           </article>
 
-          <article class="service-card">
+          <article class="service-card service-card-featured">
             <div class="service-card-top">
               <span class="service-num mono" data-i18n="srv.3.num">03</span>
               <span class="service-audience" data-i18n="srv.3.audience">Trasformazione AI-First</span>
@@ -391,14 +408,6 @@
               <a href="#contatti" class="btn btn-primary service-cta" data-service-key="srv.3.ctaSubject" data-i18n="srv.cta">Richiedi una consulenza</a>
             </div>
           </article>
-        </div>
-
-        <div class="services-footer-bar">
-          <div class="services-footer-copy">
-            <strong data-i18n="srv.bar.title">Modalità di collaborazione flessibili</strong>
-            <span data-i18n="srv.bar.desc">Consulenza mirata, sviluppo a progetto o affiancamento continuativo — in remoto o in presenza sul territorio nazionale.</span>
-          </div>
-          <a href="#contatti" class="btn btn-primary" id="servicesGeneralCta" data-i18n="srv.bar.cta">Avvia una conversazione</a>
         </div>
       </div>
     </section>
@@ -751,81 +760,35 @@
             <h2 data-i18n="sec.contact.title">Parliamo del prossimo progetto</h2>
             <div class="contact-actions">
               <form id="directContactForm" class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-                <!-- Sostituisci YOUR_ACCESS_KEY_HERE con la tua chiave API di Web3Forms (https://web3forms.com) -->
                 <input type="hidden" name="access_key" value="840a1970-12c2-4455-a379-928223fefa87" />
                 <input type="hidden" name="from_name" value="lucachiarenza.github.io" />
                 <input type="checkbox" name="botcheck" class="hidden-honeypot" tabindex="-1" autocomplete="off" style="display: none;" />
 
                 <div class="form-field">
                   <label for="contactName" data-i18n="contact.form.nameLabel">Nominativo / Denominazione</label>
-                  <input
-                    type="text"
-                    id="contactName"
-                    name="nominativo"
-                    required
-                    autocomplete="name"
-                    placeholder="Nome Cognome o Ragione Sociale"
-                    data-i18n="contact.form.namePlaceholder"
-                    data-i18n-attr="placeholder"
-                  />
+                  <input type="text" id="contactName" name="nominativo" required autocomplete="name" placeholder="Nome Cognome o Ragione Sociale" data-i18n="contact.form.namePlaceholder" data-i18n-attr="placeholder" />
                 </div>
 
                 <div class="form-row">
                   <div class="form-field">
                     <label for="contactEmail" data-i18n="contact.form.emailLabel">Email</label>
-                    <input
-                      type="email"
-                      id="contactEmail"
-                      name="email"
-                      required
-                      autocomplete="email"
-                      placeholder="nome@azienda.it"
-                      data-i18n="contact.form.emailPlaceholder"
-                      data-i18n-attr="placeholder"
-                    />
+                    <input type="email" id="contactEmail" name="email" required autocomplete="email" placeholder="nome@azienda.it" data-i18n="contact.form.emailPlaceholder" data-i18n-attr="placeholder" />
                   </div>
 
                   <div class="form-field">
                     <label for="contactPhone" data-i18n="contact.form.phoneLabel">Telefono</label>
-                    <input
-                      type="tel"
-                      id="contactPhone"
-                      name="telefono"
-                      required
-                      autocomplete="tel"
-                      placeholder="+39"
-                      data-i18n="contact.form.phonePlaceholder"
-                      data-i18n-attr="placeholder"
-                    />
+                    <input type="tel" id="contactPhone" name="telefono" required autocomplete="tel" placeholder="+39" data-i18n="contact.form.phonePlaceholder" data-i18n-attr="placeholder" />
                   </div>
                 </div>
 
                 <div class="form-field">
                   <label for="contactSubject" data-i18n="contact.form.subjectLabel">Oggetto</label>
-                  <input
-                    type="text"
-                    id="contactSubject"
-                    name="subject"
-                    value="Richiesta informazioni"
-                    readonly
-                    aria-readonly="true"
-                    class="readonly-field"
-                    data-i18n="contact.form.subjectValue"
-                    data-i18n-attr="value"
-                  />
+                  <input type="text" id="contactSubject" name="subject" value="Richiesta informazioni" readonly aria-readonly="true" class="readonly-field" data-i18n="contact.form.subjectValue" data-i18n-attr="value" />
                 </div>
 
                 <div class="form-field">
                   <label for="contactMessage" data-i18n="contact.form.messageLabel">Messaggio</label>
-                  <textarea
-                    id="contactMessage"
-                    name="messaggio"
-                    rows="4"
-                    required
-                    placeholder="Descrivi brevemente il progetto, la posizione o le informazioni richieste..."
-                    data-i18n="contact.form.messagePlaceholder"
-                    data-i18n-attr="placeholder"
-                  ></textarea>
+                  <textarea id="contactMessage" name="messaggio" rows="4" required placeholder="Descrivi brevemente il progetto, la posizione o le informazioni richieste..." data-i18n="contact.form.messagePlaceholder" data-i18n-attr="placeholder"></textarea>
                 </div>
 
                 <div class="form-consent">
@@ -833,7 +796,7 @@
                     <span class="consent-row">
                       <input type="checkbox" id="privacyAckCheckbox" class="consent-checkbox" tabindex="-1" aria-readonly="true" aria-checked="false" />
                       <span class="consent-text">
-                        <span data-i18n="contact.form.consentPrefix">Per attivare l'invio, prendi visione dell'informativa sul trattamento dei dati nella</span>
+                        <span data-i18n="contact.form.consentPrefix">Prendi visione dell'informativa sul trattamento dei dati nella</span>
                         <button type="button" class="privacy-link-btn" id="openPrivacyBtn" data-i18n="contact.form.privacyLink">Privacy Policy</button>.
                       </span>
                     </span>
@@ -854,23 +817,10 @@
                         <span class="otp-proposed-label" data-i18n="contact.otp.label">OTP</span>
                         <code class="otp-proposed-code" id="otpProposedCode" aria-live="off">000000</code>
                       </div>
-                      <input
-                        type="text"
-                        id="otpInput"
-                        class="otp-input"
-                        inputmode="numeric"
-                        pattern="[0-9]{6}"
-                        maxlength="6"
-                        autocomplete="one-time-code"
-                        placeholder="000000"
-                        aria-label="Inserisci codice OTP a 6 cifre"
-                        data-i18n="contact.otp.inputPlaceholder"
-                        data-i18n-attr="placeholder"
-                      />
+                      <input type="text" id="otpInput" class="otp-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="Inserisci codice OTP a 6 cifre" data-i18n="contact.otp.inputPlaceholder" data-i18n-attr="placeholder" />
                     </div>
                     <button type="submit" class="btn btn-primary" id="contactSubmitBtn" data-i18n="contact.form.submit" disabled>Invia</button>
                   </div>
-                  <span class="form-status-msg" id="contactFormStatus" role="status" aria-live="polite"></span>
                 </div>
               </form>
             </div>
@@ -925,12 +875,8 @@
         <button type="button" class="icon-btn" id="closeLetterBtn" aria-label="Chiudi" data-i18n-title="modal.closeLabel">✕</button>
       </div>
       <div class="modal-body">
-        <p data-i18n="letter.p1">
-          Nel corso della mia carriera ho maturato oltre 25 anni di esperienza nella progettazione, analisi e realizzazione di soluzioni operative e gestionali ad alta complessità. Per quasi vent’anni ho operato come figura Senior nel settore dei servizi gestionali, fiscali e documentali, unendo alla visione strategica e progettuale il coordinamento di team, la formazione e l’affiancamento di risorse junior, nonché la gestione dell’assistenza avanzata verso clienti aziendali. Più recentemente, ho esteso la mia esperienza al settore dell’automazione e dei processi industriali, contribuendo all’implementazione di soluzioni moderne volte a migliorare l’efficienza operativa.
-        </p>
-        <p data-i18n="letter.p2">
-          Parallelamente al consolidamento delle mie competenze gestionali e analitiche tradizionali, ho completato un percorso avanzato di specializzazione dedicato all’innovazione dei processi aziendali e all’integrazione di nuove metodologie di automazione intelligente orientate a casi d’uso concreti e al miglioramento della produttività.
-        </p>
+        <p data-i18n="letter.p1">Nel corso della mia carriera ho maturato oltre 25 anni di esperienza nella progettazione, analisi e realizzazione di soluzioni operative e gestionali ad alta complessità. Per quasi vent’anni ho operato come figura Senior nel settore dei servizi gestionali, fiscali e documentali, unendo alla visione strategica e progettuale il coordinamento di team, la formazione e l’affiancamento di risorse junior, nonché la gestione dell’assistenza avanzata verso clienti aziendali. Più recentemente, ho esteso la mia esperienza al settore dell’automazione e dei processi industriali, contribuendo all’implementazione di soluzioni moderne volte a migliorare l’efficienza operativa.</p>
+        <p data-i18n="letter.p2">Parallelamente al consolidamento delle mie competenze gestionali e analitiche tradizionali, ho completato un percorso avanzato di specializzazione dedicato all’innovazione dei processi aziendali e all’integrazione di nuove metodologie di automazione intelligente orientate a casi d’uso concreti e al miglioramento della produttività.</p>
         <h4 class="skills-heading" data-i18n="letter.heading">Sintesi delle competenze chiave</h4>
         <ul class="skills-list">
           <li data-i18n="letter.li1"><strong>Analisi e Progettazione:</strong> Analisi dei requisiti e dei flussi operativi, progettazione di soluzioni su misura, gestione della transizione e migrazione tra diversi modelli organizzativi.</li>
@@ -938,15 +884,54 @@
           <li data-i18n="letter.li3"><strong>Gestione Dati e Reportistica:</strong> Organizzazione, strutturazione e analisi di grandi volumi di informazioni aziendali, elaborazione di reportistica direzionale e operativa.</li>
           <li data-i18n="letter.li4"><strong>Competenze Trasversali:</strong> Problem solving strutturato, supporto avanzato ai clienti, adattabilità a contesti eterogenei, orientamento al risultato.</li>
         </ul>
-        <p data-i18n="letter.p3">
-          Un approccio focalizzato sul miglioramento continuo, unito a solidità metodologica e flessibilità nell’adattamento a contesti aziendali diversi, mi consente di presidiare con efficacia l’intero ciclo di vita di un progetto, dall’analisi iniziale delle esigenze fino alla messa a regime e alla successiva evoluzione.
-        </p>
+        <p data-i18n="letter.p3">Un approccio focalizzato sul miglioramento continuo, unito a solidità metodologica e flessibilità nell’adattamento a contesti aziendali diversi, mi consente di presidiare con efficacia l’intero ciclo di vita di un progetto, dall’analisi iniziale delle esigenze fino alla messa a regime e alla successiva evoluzione.</p>
         <p class="modal-closing" data-i18n="letter.p4">Sono disponibile al trasferimento sul territorio nazionale.</p>
       </div>
     </div>
   </div>
 
-  <!-- Modal Privacy Policy (GDPR Reg. UE 2016/679 & D.Lgs. 196/2003 + Web3Forms) -->
+  <!-- Modal Chat Guidata / Avvia Conversazione (Statico + WhatsApp) -->
+  <div class="modal-backdrop" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatModalTitle">
+    <div class="modal chat-modal">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow modal-eyebrow" data-i18n="chat.eyebrow">Static Concierge • WhatsApp Ready</span>
+          <h3 id="chatModalTitle" data-i18n="chat.title">Avvia una conversazione</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeChatBtn" aria-label="Chiudi" data-i18n-title="modal.closeLabel">✕</button>
+      </div>
+      <div class="modal-body chat-modal-body">
+        <div class="chat-thread" id="chatThread" aria-live="polite"></div>
+        <div class="chat-composer" id="chatComposer">
+          <div class="chat-step-label" id="chatStepLabel"></div>
+          <div class="chat-quick-options" id="chatQuickOptions" role="group"></div>
+          <div class="chat-input-row">
+            <input type="text" id="chatUserInput" class="chat-input" placeholder="Scrivi qui..." data-i18n="chat.inputPlaceholder" data-i18n-attr="placeholder" />
+            <button type="button" class="btn btn-secondary btn-sm" id="chatSendBtn" data-i18n="chat.sendStep">Invia</button>
+          </div>
+          <div class="form-consent chat-consent">
+            <div class="consent-label consent-notice" id="chatConsentNotice">
+              <span class="consent-row">
+                <input type="checkbox" id="chatPrivacyAckCheckbox" class="consent-checkbox" tabindex="-1" aria-readonly="true" aria-checked="false" />
+                <span class="consent-text">
+                  <span data-i18n="contact.form.consentPrefix">Prendi visione dell'informativa sul trattamento dei dati nella</span>
+                  <button type="button" class="privacy-link-btn" id="chatOpenPrivacyBtn" data-i18n="contact.form.privacyLink">Privacy Policy</button>.
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer chat-modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="chatResetBtn" data-i18n="chat.reset">Ricomincia</button>
+        <div class="chat-footer-actions">
+          <a href="https://wa.me/393471280542" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm is-disabled" id="chatWhatsAppBtn" aria-disabled="true" tabindex="-1" data-i18n="chat.whatsapp">Apri su WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Privacy Policy -->
   <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
     <div class="modal">
       <div class="modal-header">
@@ -957,26 +942,15 @@
         <button type="button" class="icon-btn" id="closePrivacyBtn" aria-label="Chiudi" data-i18n-title="modal.closeLabel">✕</button>
       </div>
       <div class="modal-body" data-i18n="privacy.body" data-i18n-html="true">
-        <p><strong>1. Titolare del Trattamento</strong><br>
-        Il Titolare del trattamento dei dati personali è <strong>Luca Chiarenza</strong>, Via F. Crispi 47, 95020 Aci Bonaccorsi (CT), Italia — Email: <a href="mailto:luca.chiarenza@live.com">luca.chiarenza@live.com</a> — Tel.: <a href="tel:+393471280542">+39 347 1280542</a>.</p>
-
-        <p><strong>2. Normativa di Riferimento</strong><br>
-        Il trattamento dei dati avviene nel rispetto del Regolamento (UE) 2016/679 (<strong>GDPR</strong>) e del Codice in materia di protezione dei dati personali (<strong>D.Lgs. 30 giugno 2003, n. 196</strong>, come modificato dal D.Lgs. 101/2018), nonché dei provvedimenti dell'Autorità Garante per la protezione dei dati personali.</p>
-
-        <p><strong>3. Tipologia di Dati Trattati e Finalità</strong><br>
-        Tramite il form di contatto presente su <em>lucachiarenza.github.io</em> vengono raccolti i dati identificativi e di contatto forniti volontariamente dall'utente (<em>Nominativo / Denominazione</em>, <em>Email</em>, <em>Telefono</em>, <em>Oggetto</em> ed eventuale <em>Messaggio</em> / area di interesse). I dati sono trattati esclusivamente per dare riscontro a richieste di informazioni, consulenza, collaborazione o opportunità professionali, sulla base del consenso espresso dall'interessato (art. 6, par. 1, lett. a) GDPR) e dell'esecuzione di misure precontrattuali su richiesta dell'interessato (art. 6, par. 1, lett. b) GDPR).</p>
-
-        <p><strong>4. Modalità di Trattamento, Web3Forms e Trasferimento Dati</strong><br>
-        L'invio del modulo utilizza il servizio di terze parti <strong>Web3Forms</strong> (<em>api.web3forms.com</em>), che agisce come intermediario tecnico per l'inoltro sicuro della richiesta tramite connessione crittografata (HTTPS/TLS) all'indirizzo email del Titolare. I dati non vengono utilizzati per profilazione automatizzata né ceduti per finalità di marketing a terzi. Per ulteriori dettagli sul trattamento effettuato dal fornitore è possibile consultare la <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy di Web3Forms</a>. Qualora l'elaborazione o l'inoltro tramite Web3Forms o servizi di posta/cloud comportino trasferimenti verso Paesi esterni allo Spazio Economico Europeo (SEE), gli stessi avvengono nel rispetto delle garanzie previste dal Capo V del GDPR (es. decisioni di adeguatezza o Clausole Contrattuali Standard).</p>
-
-        <p><strong>5. Periodo di Conservazione</strong><br>
-        I dati relativi alle comunicazioni ricevute sono conservati per il tempo strettamente necessario a gestire la richiesta e le eventuali interlocuzioni correlate, salvo obblighi di legge o tutela di diritti in sede giudiziaria.</p>
-
-        <p><strong>6. Diritti dell'Interessato</strong><br>
-        In conformità agli artt. 15–22 del GDPR e al D.Lgs. 196/2003, l'interessato ha il diritto di ottenere dal Titolare l'accesso ai propri dati personali, la rettifica, la cancellazione (<em>diritto all'oblio</em>), la limitazione del trattamento, l'opposizione al trattamento e la portabilità dei dati, nonché di revocare il consenso in qualsiasi momento senza pregiudicare la liceità del trattamento basata sul consenso prima della revoca. È inoltre fatto salvo il diritto di proporre reclamo al <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>).</p>
+        <p><strong>1. Titolare del Trattamento</strong><br>Il Titolare del trattamento dei dati personali è <strong>Luca Chiarenza</strong>, Via F. Crispi 47, 95020 Aci Bonaccorsi (CT), Italia — Email: <a href="mailto:luca.chiarenza@live.com">luca.chiarenza@live.com</a> — Tel.: <a href="tel:+393471280542">+39 347 1280542</a>.</p>
+        <p><strong>2. Normativa di Riferimento</strong><br>Il trattamento dei dati avviene nel rispetto del Regolamento (UE) 2016/679 (<strong>GDPR</strong>) e del Codice in materia di protezione dei dati personali (<strong>D.Lgs. 30 giugno 2003, n. 196</strong>, come modificato dal D.Lgs. 101/2018), nonché dei provvedimenti dell'Autorità Garante per la protezione dei dati personali.</p>
+        <p><strong>3. Tipologia di Dati Trattati e Finalità</strong><br>Tramite il form di contatto presente su <em>lucachiarenza.github.io</em> vengono raccolti i dati identificativi e di contatto forniti volontariamente dall'utente (<em>Nominativo / Denominazione</em>, <em>Email</em>, <em>Telefono</em>, <em>Oggetto</em> ed eventuale <em>Messaggio</em> / area di interesse). I dati sono trattati esclusivamente per dare riscontro a richieste di informazioni, consulenza, collaborazione o opportunità professionali, sulla base del consenso espresso dall'interessato (art. 6, par. 1, lett. a) GDPR) e dell'esecuzione di misure precontrattuali su richiesta dell'interessato (art. 6, par. 1, lett. b) GDPR).</p>
+        <p><strong>4. Modalità di Trattamento, Web3Forms e Trasferimento Dati</strong><br>L'invio del modulo utilizza il servizio di terze parti <strong>Web3Forms</strong> (<em>api.web3forms.com</em>), che agisce come intermediario tecnico per l'inoltro sicuro della richiesta tramite connessione crittografata (HTTPS/TLS) all'indirizzo email del Titolare. I dati non vengono utilizzati per profilazione automatizzata né ceduti per finalità di marketing a terzi. Per ulteriori dettagli sul trattamento effettuato dal fornitore è possibile consultare la <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy di Web3Forms</a>. Qualora l'elaborazione o l'inoltro tramite Web3Forms o servizi di posta/cloud comportino trasferimenti verso Paesi esterni allo Spazio Economico Europeo (SEE), gli stessi avvengono nel rispetto delle garanzie previste dal Capo V del GDPR (es. decisioni di adeguatezza o Clausole Contrattuali Standard).</p>
+        <p><strong>5. Periodo di Conservazione</strong><br>I dati relativi alle comunicazioni ricevute sono conservati per il tempo strettamente necessario a gestire la richiesta e le eventuali interlocuzioni correlate, salvo obblighi di legge o tutela di diritti in sede giudiziaria.</p>
+        <p><strong>6. Diritti dell'Interessato</strong><br>In conformità agli artt. 15–22 del GDPR e al D.Lgs. 196/2003, l'interessato ha il diritto di ottenere dal Titolare l'accesso ai propri dati personali, la rettifica, la cancellazione (<em>diritto all'oblio</em>), la limitazione del trattamento, l'opposizione al trattamento e la portabilità dei dati, nonché di revocare il consenso in qualsiasi momento senza pregiudicare la liceità del trattamento basata sul consenso prima della revoca. È inoltre fatto salvo il diritto di proporre reclamo al <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>).</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" id="ackPrivacyBtn" aria-pressed="false" data-i18n="privacy.ackButton">Ho preso visione</button>
+        <button type="button" class="btn btn-secondary" id="ackPrivacyBtn" aria-pressed="false" data-i18n="privacy.ackButton" disabled>Ho preso visione</button>
       </div>
     </div>
   </div>
@@ -999,9 +973,7 @@
   </div>
 
   <!-- Back to Top Button -->
-  <button type="button" class="back-to-top" id="backToTopBtn" data-i18n-title="top.title" title="Torna in alto (TOP)" aria-label="Torna in alto">
-    ↑
-  </button>
+  <button type="button" class="back-to-top" id="backToTopBtn" data-i18n-title="top.title" title="Torna in alto (TOP)" aria-label="Torna in alto">↑</button>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" data-i18n="toast.copied">Email copiata negli appunti!</div>

@@ -264,6 +264,13 @@ nav {
   transform: translateY(-1px);
 }
 
+.btn-secondary:disabled,
+.btn-secondary[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .btn-sm { padding: 7px 14px; font-size: 0.84rem; }
 
 /* --- Hero Section --- */
@@ -569,8 +576,15 @@ section {
 }
 
 .section-header {
-  max-width: 720px;
+  width: 100%;
+  max-width: none;
   margin-bottom: 36px;
+}
+
+.section-header h2,
+.section-header .section-desc {
+  width: 100%;
+  max-width: none;
 }
 
 .section-eyebrow {
@@ -991,7 +1005,8 @@ section h2 {
 }
 
 .services-footer-bar {
-  margin-top: 24px;
+  margin-top: 0;
+  margin-bottom: 24px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1452,21 +1467,6 @@ section h2 {
   flex-wrap: wrap;
 }
 
-.form-status-msg {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.form-status-msg.is-error {
-  color: #f87171;
-  font-weight: 500;
-}
-
-.form-status-msg.is-success {
-  color: var(--success);
-  font-weight: 600;
-}
-
 .contact-details {
   display: flex;
   flex-direction: column;
@@ -1801,12 +1801,13 @@ footer {
 .otp-submit-bar {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+  width: 100%;
 }
 
-.otp-controls {
+.otp-submit-bar .otp-controls {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -1929,11 +1930,263 @@ footer {
   .otp-submit-bar {
     justify-content: stretch;
   }
-  .otp-controls {
+  .otp-submit-bar .otp-controls {
     flex: 1 1 100%;
     justify-content: space-between;
   }
   #contactSubmitBtn {
     width: 100%;
   }
+}
+
+/* --- Guided Conversation Modal (Static + WhatsApp) --- */
+.chat-modal { max-width: 640px; }
+.chat-modal-body { display: flex; flex-direction: column; gap: 14px; padding: 18px 22px; max-height: 62vh; }
+.chat-thread { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-right: 4px; min-height: 190px; }
+.chat-msg { max-width: 86%; padding: 11px 14px; border-radius: 14px; font-size: 0.9rem; line-height: 1.5; border: 1px solid var(--border); word-break: break-word; }
+.chat-msg.bot { align-self: flex-start; background: var(--bg-elevated); color: var(--text-primary); border-bottom-left-radius: 4px; }
+.chat-msg.user { align-self: flex-end; background: var(--accent-glow); border-color: rgba(56, 189, 248, 0.38); color: var(--text-primary); border-bottom-right-radius: 4px; }
+.chat-composer { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.chat-step-label { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.chat-quick-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.chat-option-btn { background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-primary); padding: 7px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 500; transition: all 0.2s ease; }
+.chat-option-btn:hover, .chat-option-btn.is-selected { border-color: var(--accent); background: var(--accent-glow); color: var(--accent); }
+.chat-input-row { display: flex; gap: 8px; }
+.chat-input { flex: 1; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 9px 12px; font-family: inherit; font-size: 0.88rem; color: var(--text-primary); }
+.chat-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.chat-modal-footer { justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.chat-footer-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* --- Privacy & Stato disabilitato nella Chat Modal --- */
+.chat-consent {
+  margin-top: 2px;
+}
+
+.chat-consent .consent-notice {
+  padding: 10px 12px;
+  font-size: 0.8rem;
+}
+
+#chatWhatsAppBtn.is-disabled,
+#chatWhatsAppBtn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- Evidenziazione sobria e professionale per Servizi (Nav + Sezione) --- */
+.nav-links a[href="#servizi"] {
+  position: relative;
+  color: var(--accent);
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+}
+
+[data-theme="light"] .nav-links a[href="#servizi"] {
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+.nav-links a[href="#servizi"]:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.nav-links a[href="#servizi"].is-active-service {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(14, 165, 233, 0.55);
+}
+
+.mobile-nav-list a[href="#servizi"] {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(90deg, var(--accent-glow), var(--bg-card));
+  color: var(--accent);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-nav-list a[href="#servizi"]::after {
+  content: "AI-First";
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent);
+}
+
+#servizi {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.045) 0%,
+    rgba(14, 165, 233, 0.015) 55%,
+    transparent 100%
+  );
+}
+
+[data-theme="light"] #servizi {
+  background: linear-gradient(
+    180deg,
+    rgba(2, 132, 199, 0.055) 0%,
+    rgba(2, 132, 199, 0.015) 60%,
+    transparent 100%
+  );
+}
+
+#servizi::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), rgba(99, 102, 241, 0.75), transparent);
+  opacity: 0.75;
+}
+
+#servizi .section-eyebrow {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+#servizi .service-card {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--border-strong);
+  background: linear-gradient(180deg, var(--bg-card-hover) 0%, var(--bg-card) 42%);
+  box-shadow: 0 14px 32px -24px rgba(14, 165, 233, 0.45);
+}
+
+#servizi .service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+#servizi .service-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+#servizi .service-card:hover::before {
+  opacity: 1;
+}
+
+#servizi .service-card-featured {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+#servizi .service-card-featured::before {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-strong), #6366f1);
+  opacity: 1;
+}
+
+#servizi .service-audience {
+  background: var(--accent-glow);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: var(--accent);
+}
+
+#servizi .services-footer-bar {
+  border-color: rgba(56, 189, 248, 0.36);
+  background: linear-gradient(90deg, var(--accent-glow), var(--bg-card) 42%);
+}
+
+
+/* --- Pulsante WhatsApp nella Navbar --- */
+.whatsapp-nav-btn {
+  color: #25d366;
+  border-color: rgba(37, 211, 102, 0.38);
+  background: rgba(37, 211, 102, 0.08);
+}
+
+.whatsapp-nav-btn:hover {
+  color: #fff;
+  background: #16a34a;
+  border-color: #25d366;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -6px rgba(37, 211, 102, 0.55);
+}
+
+[data-theme="light"] .whatsapp-nav-btn {
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.32);
+  background: rgba(37, 211, 102, 0.1);
+}
+
+[data-theme="light"] .whatsapp-nav-btn:hover {
+  color: #fff;
+  background: #15803d;
+  border-color: #15803d;
+}
+
+.whatsapp-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* --- ScrollSpy: evidenziazione voce di menu attiva durante lo scroll --- */
+.nav-links a.is-active {
+  position: relative;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-links a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.nav-links a[href="#servizi"].is-active::after,
+.nav-links a[href="#servizi"].is-active-service::after {
+  display: none;
+}
+
+.mobile-nav-list a.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+  font-weight: 600;
+}
+
+/* --- Pulsante WhatsApp nella barra servizi --- */
+.services-whatsapp-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.services-whatsapp-btn .whatsapp-icon {
+  width: 22px;
+  height: 22px;
 }

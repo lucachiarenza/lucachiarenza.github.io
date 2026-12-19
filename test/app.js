@@ -100,6 +100,7 @@ function getI18nText(key, fallback) {
   const dict = window.lcI18n && window.lcI18n.translations;
   const lang = (window.lcI18n && window.lcI18n.currentLang) || document.documentElement.lang || 'it';
   if (dict && dict[lang] && dict[lang][key]) return dict[lang][key];
+  if (dict && dict.it && dict[lang] === undefined && dict.it[key]) return dict.it[key];
   if (dict && dict.it && dict.it[key]) return dict.it[key];
   return fallback;
 }
@@ -127,7 +128,6 @@ if (letterModal && openLetterBtn && closeLetterBtn) {
 const contactForm = document.getElementById('directContactForm');
 const contactSubjectInput = document.getElementById('contactSubject');
 const submitBtn = document.getElementById('contactSubmitBtn');
-const statusEl = document.getElementById('contactFormStatus');
 const privacyAckCheckbox = document.getElementById('privacyAckCheckbox');
 const ackPrivacyBtn = document.getElementById('ackPrivacyBtn');
 
@@ -140,6 +140,10 @@ function syncAckButtonStyle(ack) {
   ackPrivacyBtn.setAttribute('aria-pressed', ack ? 'true' : 'false');
 }
 
+const chatPrivacyAckCheckbox = document.getElementById('chatPrivacyAckCheckbox');
+const chatWhatsAppBtnGlobal = document.getElementById('chatWhatsAppBtn');
+const chatConsentNotice = document.getElementById('chatConsentNotice');
+
 function setPrivacyAcknowledged(ack) {
   privacyAcknowledged = Boolean(ack);
   if (window.lcOtpGuard && typeof window.lcOtpGuard.sync === 'function') {
@@ -150,6 +154,24 @@ function setPrivacyAcknowledged(ack) {
   if (privacyAckCheckbox) {
     privacyAckCheckbox.checked = privacyAcknowledged;
     privacyAckCheckbox.setAttribute('aria-checked', privacyAcknowledged ? 'true' : 'false');
+  }
+  if (chatPrivacyAckCheckbox) {
+    chatPrivacyAckCheckbox.checked = privacyAcknowledged;
+    chatPrivacyAckCheckbox.setAttribute('aria-checked', privacyAcknowledged ? 'true' : 'false');
+  }
+  if (window.lcWhatsAppChat && typeof window.lcWhatsAppChat.syncAvailability === 'function') {
+    window.lcWhatsAppChat.syncAvailability();
+  } else if (chatWhatsAppBtnGlobal) {
+    chatWhatsAppBtnGlobal.classList.toggle('is-disabled', !privacyAcknowledged);
+    chatWhatsAppBtnGlobal.setAttribute('aria-disabled', privacyAcknowledged ? 'false' : 'true');
+    if (privacyAcknowledged) {
+      chatWhatsAppBtnGlobal.removeAttribute('tabindex');
+    } else {
+      chatWhatsAppBtnGlobal.setAttribute('tabindex', '-1');
+    }
+  }
+  if (privacyAcknowledged && chatConsentNotice) {
+    chatConsentNotice.classList.remove('is-invalid');
   }
   syncAckButtonStyle(privacyAcknowledged);
 }
@@ -176,14 +198,47 @@ const openPrivacyBtn = document.getElementById('openPrivacyBtn');
 const closePrivacyBtn = document.getElementById('closePrivacyBtn');
 
 if (privacyModal && openPrivacyBtn && closePrivacyBtn) {
+  const privacyModalBody = privacyModal.querySelector('.modal-body');
+
+  function updatePrivacyAckButton() {
+    if (!ackPrivacyBtn) return;
+    if (privacyAcknowledged) {
+      ackPrivacyBtn.disabled = false;
+      return;
+    }
+    if (!privacyModalBody) {
+      ackPrivacyBtn.disabled = false;
+      return;
+    }
+    const isAtBottom =
+      privacyModalBody.scrollTop + privacyModalBody.clientHeight >=
+      privacyModalBody.scrollHeight - 4;
+    ackPrivacyBtn.disabled = !isAtBottom;
+  }
+
   function openPrivacy() {
     syncAckButtonStyle(privacyAcknowledged);
     privacyModal.classList.add('open');
+    if (privacyModalBody) privacyModalBody.scrollTop = 0;
+    if (ackPrivacyBtn) ackPrivacyBtn.disabled = !privacyAcknowledged;
+    requestAnimationFrame(updatePrivacyAckButton);
   }
   function closePrivacy() { privacyModal.classList.remove('open'); }
 
   openPrivacyBtn.addEventListener('click', openPrivacy);
   closePrivacyBtn.addEventListener('click', closePrivacy);
+
+  const chatOpenPrivacyBtn = document.getElementById('chatOpenPrivacyBtn');
+  if (chatOpenPrivacyBtn) {
+    chatOpenPrivacyBtn.addEventListener('click', openPrivacy);
+  }
+
+  if (privacyModalBody) {
+    privacyModalBody.addEventListener('scroll', updatePrivacyAckButton, { passive: true });
+  }
+  window.addEventListener('resize', () => {
+    if (privacyModal.classList.contains('open')) updatePrivacyAckButton();
+  });
 
   if (privacyAckCheckbox) {
     privacyAckCheckbox.addEventListener('click', (e) => {
@@ -195,15 +250,23 @@ if (privacyModal && openPrivacyBtn && closePrivacyBtn) {
     });
   }
 
+  if (chatPrivacyAckCheckbox) {
+    chatPrivacyAckCheckbox.addEventListener('click', (e) => {
+      e.preventDefault();
+      chatPrivacyAckCheckbox.checked = privacyAcknowledged;
+    });
+    chatPrivacyAckCheckbox.addEventListener('keydown', (e) => {
+      e.preventDefault();
+    });
+  }
+
   if (ackPrivacyBtn) {
     ackPrivacyBtn.addEventListener('click', () => {
+      if (ackPrivacyBtn.disabled) return;
       setPrivacyAcknowledged(true);
       const consentNotice = contactForm ? contactForm.querySelector('.consent-notice') : null;
       if (consentNotice) consentNotice.classList.remove('is-invalid');
-      if (statusEl && statusEl.classList.contains('is-error')) {
-        statusEl.textContent = '';
-        statusEl.className = 'form-status-msg';
-      }
+      if (chatConsentNotice) chatConsentNotice.classList.remove('is-invalid');
       closePrivacy();
     });
   }
@@ -232,9 +295,6 @@ if (contactForm && submitBtn) {
 
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!statusEl) return;
-
-    statusEl.className = 'form-status-msg';
     clearFieldErrors();
 
     const nameEl = document.getElementById('contactName');
@@ -275,8 +335,6 @@ if (contactForm && submitBtn) {
     if (missingFields.length > 0) {
       const prefix = getI18nText('contact.form.errMissingPrefix', 'Campi obbligatori non compilati:');
       const errMsg = `${prefix} ${missingFields.join(', ')}.`;
-      statusEl.textContent = '';
-      statusEl.className = 'form-status-msg';
       showToast(errMsg, 'error', 4800);
       if (firstInvalidEl) firstInvalidEl.focus();
       return;
@@ -286,8 +344,6 @@ if (contactForm && submitBtn) {
     if (!emailRegex.test(email)) {
       markFieldInvalid(emailEl);
       const errMsg = getI18nText('contact.form.errEmail', 'Inserisci un indirizzo email valido.');
-      statusEl.textContent = '';
-      statusEl.className = 'form-status-msg';
       showToast(errMsg, 'error', 4200);
       if (emailEl) emailEl.focus();
       return;
@@ -300,9 +356,16 @@ if (contactForm && submitBtn) {
         'contact.form.errConsent',
         'Apri e conferma la presa visione della Privacy Policy per attivare l\'invio.'
       );
-      statusEl.textContent = '';
-      statusEl.className = 'form-status-msg';
       showToast(errMsg, 'error', 4500);
+      return;
+    }
+
+    if (!window.lcOtpGuard || !window.lcOtpGuard.isActive()) {
+      const errMsg = getI18nText(
+        'contact.form.errOtpLocked',
+        'L\'OTP si attiva solo dopo aver confermato la Privacy Policy e compilato Nominativo, Email e Messaggio.'
+      );
+      showToast(errMsg, 'error', 4800);
       return;
     }
 
@@ -313,8 +376,6 @@ if (contactForm && submitBtn) {
         'contact.form.errOtp',
         'Inserisci il codice OTP a 6 cifre valido prima di inviare.'
       );
-      statusEl.textContent = '';
-      statusEl.className = 'form-status-msg';
       showToast(errMsg, 'error', 4500);
       if (otpInputEl) otpInputEl.focus();
       return;
@@ -339,7 +400,6 @@ if (contactForm && submitBtn) {
     const originalBtnText = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = getI18nText('contact.form.sending', 'Invio in corso...');
-    statusEl.textContent = '';
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -355,8 +415,6 @@ if (contactForm && submitBtn) {
 
       if (response.ok && result.success) {
         const toastMsg = getI18nText('contact.form.toastSent', 'Email inviata correttamente');
-        statusEl.textContent = toastMsg;
-        statusEl.classList.add('is-success');
         showToast(toastMsg, 'success', 3600);
         contactForm.reset();
         if (contactSubjectInput) {
@@ -374,8 +432,6 @@ if (contactForm && submitBtn) {
         'contact.form.errSend',
         'Errore durante l\'invio dell\'email. Riprova più tardi.'
       );
-      statusEl.textContent = errMsg;
-      statusEl.classList.add('is-error');
       showToast(errMsg, 'error', 4800);
       submitBtn.disabled = !privacyAcknowledged;
     } finally {
@@ -629,32 +685,38 @@ if (contactForm) {
         field.classList.remove('is-invalid');
         field.removeAttribute('aria-invalid');
       }
+      if (window.lcOtpGuard && typeof window.lcOtpGuard.sync === 'function') {
+        window.lcOtpGuard.sync();
+      }
     });
   });
 }
 
-
-
-
-/* --- Sistema OTP Locale (30s, stile Microsoft Authenticator, mai inviato nel payload) --- */
+/* --- Sistema OTP Locale (30s, avviato solo quando Privacy + Name + Email + Message sono valorizzati) --- */
 (function initLocalOtpGuard() {
+  const otpControlsEl = document.getElementById('otpControls');
   const otpProposedEl = document.getElementById('otpProposedCode');
   const otpInputEl = document.getElementById('otpInput');
   const otpCountdownEl = document.getElementById('otpCountdown');
   const otpRingEl = document.getElementById('otpRingProgress');
   const otpSecondsEl = document.getElementById('otpSeconds');
+  const otpLockedHintEl = document.getElementById('otpLockedHint');
+
+  const nameEl = document.getElementById('contactName');
+  const emailEl = document.getElementById('contactEmail');
+  const messageEl = document.getElementById('contactMessage');
 
   const PERIOD_SEC = 30;
   const PERIOD_MS = PERIOD_SEC * 1000;
   const RADIUS = 15.5;
   const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+  const OTP_MODULO = 1000000;
 
   if (otpRingEl) {
     otpRingEl.style.strokeDasharray = String(CIRCUMFERENCE);
     otpRingEl.style.strokeDashoffset = '0';
   }
 
-  // Seed locale generato per sessione (non trasmesso al server)
   const sessionSeed = (() => {
     if (window.crypto && window.crypto.getRandomValues) {
       const buf = new Uint32Array(2);
@@ -664,9 +726,25 @@ if (contactForm) {
     return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
   })();
 
-  let epochStartMs = Date.now();
+  let epochStartMs = 0;
   let currentSlot = -1;
   let currentOtp = '';
+  let otpStarted = false;
+  let otpTimerId = null;
+
+  function areOtpConditionsMet() {
+    const hasPrivacy = Boolean(privacyAcknowledged);
+    const hasName = Boolean(nameEl && nameEl.value.trim().length > 0);
+    const emailVal = emailEl ? emailEl.value.trim() : '';
+    const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+    const hasMessage = Boolean(messageEl && messageEl.value.trim().length > 0);
+    return hasPrivacy && hasName && hasEmail && hasMessage;
+  }
+
+  function normalizeSixDigitOtp(raw) {
+    const digits = String(raw || '').replace(/\D/g, '').slice(0, 6);
+    return digits.padStart(6, '0');
+  }
 
   function generateOtpForSlot(slot) {
     const str = `${sessionSeed}:${slot}`;
@@ -678,41 +756,62 @@ if (contactForm) {
       h1 = Math.imul(h1, 0x01000193);
       h2 = (Math.imul(h2, 31) + ch) >>> 0;
     }
-    const mixed = ((h1 >>> 0) ^ h2) % 1000000;
-    return String(mixed).padStart(6, '0');
+    const mixed = (((h1 >>> 0) ^ (h2 >>> 0)) >>> 0) % OTP_MODULO;
+    return String(Math.abs(mixed)).padStart(6, '0');
   }
 
   function isOtpValid() {
-    if (!otpInputEl || !currentOtp) return false;
+    if (!otpStarted || !otpInputEl || !currentOtp) return false;
     const entered = otpInputEl.value.replace(/\D/g, '').slice(0, 6);
-    return entered.length === 6 && entered === currentOtp;
+    return /^[0-9]{6}$/.test(entered) && entered === currentOtp;
   }
 
   function syncSubmitState() {
     if (!submitBtn) return;
-    const valid = Boolean(privacyAcknowledged) && isOtpValid();
+    const valid = Boolean(privacyAcknowledged) && otpStarted && isOtpValid();
     submitBtn.disabled = !valid;
 
     if (otpInputEl) {
-      const val = otpInputEl.value.trim();
+      otpInputEl.disabled = !otpStarted;
+      const val = otpInputEl.value.replace(/\D/g, '').slice(0, 6);
       otpInputEl.classList.remove('is-valid', 'is-invalid');
-      if (val.length === 6) {
+      if (otpStarted && val.length === 6) {
         otpInputEl.classList.add(val === currentOtp ? 'is-valid' : 'is-invalid');
       }
     }
   }
 
-  function resetCycleOnLoad() {
-    epochStartMs = Date.now();
+  function setOtpIdleState() {
+    otpStarted = false;
     currentSlot = -1;
+    currentOtp = '';
+    if (otpTimerId !== null) {
+      clearInterval(otpTimerId);
+      otpTimerId = null;
+    }
+    if (otpControlsEl) {
+      otpControlsEl.classList.add('is-locked');
+      otpControlsEl.setAttribute('aria-disabled', 'true');
+    }
+    if (otpProposedEl) otpProposedEl.textContent = '------';
+    if (otpSecondsEl) otpSecondsEl.textContent = String(PERIOD_SEC);
+    if (otpRingEl) otpRingEl.style.strokeDashoffset = '0';
+    if (otpCountdownEl) {
+      otpCountdownEl.classList.remove('is-warning', 'is-expired');
+    }
     if (otpInputEl) {
       otpInputEl.value = '';
+      otpInputEl.disabled = true;
       otpInputEl.classList.remove('is-valid', 'is-invalid');
     }
-    tickOtp();
+    if (otpLockedHintEl) {
+      otpLockedHintEl.hidden = false;
+    }
+    syncSubmitState();
   }
 
   function tickOtp() {
+    if (!otpStarted) return;
     const elapsedTotalMs = Math.max(0, Date.now() - epochStartMs);
     const slot = Math.floor(elapsedTotalMs / PERIOD_MS);
     const elapsedInSlotSec = (elapsedTotalMs % PERIOD_MS) / 1000;
@@ -721,7 +820,7 @@ if (contactForm) {
 
     if (slot !== currentSlot) {
       currentSlot = slot;
-      currentOtp = generateOtpForSlot(slot);
+      currentOtp = normalizeSixDigitOtp(generateOtpForSlot(slot));
       if (otpProposedEl) otpProposedEl.textContent = currentOtp;
       if (otpInputEl && otpInputEl.value.trim() !== '') {
         otpInputEl.value = '';
@@ -749,8 +848,53 @@ if (contactForm) {
     syncSubmitState();
   }
 
+  function startOtpCycle() {
+    if (otpStarted) {
+      syncSubmitState();
+      return;
+    }
+    otpStarted = true;
+    epochStartMs = Date.now();
+    currentSlot = -1;
+    if (otpControlsEl) {
+      otpControlsEl.classList.remove('is-locked');
+      otpControlsEl.setAttribute('aria-disabled', 'false');
+    }
+    if (otpLockedHintEl) {
+      otpLockedHintEl.hidden = true;
+    }
+    if (otpInputEl) {
+      otpInputEl.disabled = false;
+      otpInputEl.value = '';
+      otpInputEl.classList.remove('is-valid', 'is-invalid');
+    }
+    tickOtp();
+    otpTimerId = setInterval(tickOtp, 250);
+  }
+
+  function syncOtpLifecycle() {
+    if (areOtpConditionsMet()) {
+      startOtpCycle();
+    } else {
+      setOtpIdleState();
+    }
+  }
+
   if (otpInputEl) {
+    otpInputEl.addEventListener('keydown', (e) => {
+      if (!otpStarted) {
+        e.preventDefault();
+        return;
+      }
+      if (['-', '+', 'e', 'E', '.', ','].includes(e.key)) {
+        e.preventDefault();
+      }
+    });
     otpInputEl.addEventListener('input', () => {
+      if (!otpStarted) {
+        otpInputEl.value = '';
+        return;
+      }
       const digitsOnly = otpInputEl.value.replace(/\D/g, '').slice(0, 6);
       if (otpInputEl.value !== digitsOnly) {
         otpInputEl.value = digitsOnly;
@@ -759,22 +903,361 @@ if (contactForm) {
     });
   }
 
+  [nameEl, emailEl, messageEl].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('input', syncOtpLifecycle);
+    el.addEventListener('change', syncOtpLifecycle);
+  });
+
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) resetCycleOnLoad();
+    if (event.persisted) {
+      setOtpIdleState();
+      syncOtpLifecycle();
+    }
   });
 
   window.lcOtpGuard = {
+    isActive: () => otpStarted,
     isValid: isOtpValid,
-    sync: syncSubmitState,
+    sync: syncOtpLifecycle,
     resetInput: () => {
       if (otpInputEl) {
         otpInputEl.value = '';
         otpInputEl.classList.remove('is-valid', 'is-invalid');
       }
-      syncSubmitState();
+      setOtpIdleState();
     }
   };
 
-  resetCycleOnLoad();
-  setInterval(tickOtp, 250);
+  setOtpIdleState();
+})();
+
+/* --- Chat Guidata Statica + Integrazione WhatsApp --- */
+(function initGuidedWhatsAppChat() {
+  const servicesGeneralCta = document.getElementById('servicesGeneralCta');
+  const chatModal = document.getElementById('chatModal');
+  const closeChatBtn = document.getElementById('closeChatBtn');
+  const chatThread = document.getElementById('chatThread');
+  const chatStepLabel = document.getElementById('chatStepLabel');
+  const chatQuickOptions = document.getElementById('chatQuickOptions');
+  const chatUserInput = document.getElementById('chatUserInput');
+  const chatSendBtn = document.getElementById('chatSendBtn');
+  const chatResetBtn = document.getElementById('chatResetBtn');
+  const chatWhatsAppBtn = document.getElementById('chatWhatsAppBtn');
+
+  const navWhatsAppBtn = document.getElementById('navWhatsAppBtn');
+  if ((!servicesGeneralCta && !navWhatsAppBtn) || !chatModal || !chatThread) return;
+
+  const WHATSAPP_PHONE = '393471280542';
+  const state = {
+    step: 0,
+    area: '',
+    mode: '',
+    summary: '',
+    name: '',
+    step1Done: false,
+    step2Done: false,
+    step3Done: false
+  };
+
+  function areAllStepsCompleted() {
+    return Boolean(state.step1Done && state.step2Done && state.step3Done);
+  }
+
+  function isWhatsAppAllowed() {
+    return Boolean(privacyAcknowledged && areAllStepsCompleted());
+  }
+
+  function syncWhatsAppAvailability() {
+    if (!chatWhatsAppBtn) return;
+    const allowed = isWhatsAppAllowed();
+    chatWhatsAppBtn.classList.toggle('is-disabled', !allowed);
+    chatWhatsAppBtn.setAttribute('aria-disabled', allowed ? 'false' : 'true');
+    if (allowed) {
+      chatWhatsAppBtn.removeAttribute('tabindex');
+      if (chatConsentNotice) chatConsentNotice.classList.remove('is-invalid');
+    } else {
+      chatWhatsAppBtn.setAttribute('tabindex', '-1');
+    }
+  }
+
+  function currentLang() {
+    return (window.lcI18n && window.lcI18n.currentLang) || document.documentElement.lang || 'it';
+  }
+
+  function getAreaOptions() {
+    return currentLang() === 'en'
+      ? ['Desktop & Enterprise Web (.NET)', 'Business IT & Industrial Automation', 'AI-First, RAG & Multi-Agent', 'General inquiry']
+      : ['Applicativi Desktop & Web (.NET)', 'Soluzioni Aziendali & Automazione', 'AI-First, RAG & Multi-Agent', 'Informazioni generali'];
+  }
+
+  function getModeOptions() {
+    return currentLang() === 'en'
+      ? ['Targeted consulting', 'Project-based development', 'Ongoing support']
+      : ['Consulenza mirata', 'Sviluppo a progetto', 'Affiancamento continuativo'];
+  }
+
+  function appendMessage(role, text) {
+    const el = document.createElement('div');
+    el.className = `chat-msg ${role}`;
+    el.textContent = text;
+    chatThread.appendChild(el);
+    chatThread.scrollTop = chatThread.scrollHeight;
+  }
+
+  function buildMessageSummary() {
+    const lang = currentLang();
+    const lines = lang === 'en'
+      ? [
+          'Hi Luca, I would like to start a conversation.',
+          state.area ? `Area: ${state.area}` : null,
+          state.mode ? `Model: ${state.mode}` : null,
+          state.summary ? `Context: ${state.summary}` : null,
+          state.name ? `From: ${state.name}` : null
+        ]
+      : [
+          'Ciao Luca, vorrei avviare una conversazione.',
+          state.area ? `Area: ${state.area}` : null,
+          state.mode ? `Modalita: ${state.mode}` : null,
+          state.summary ? `Contesto: ${state.summary}` : null,
+          state.name ? `Riferimento: ${state.name}` : null
+        ];
+    return lines.filter(Boolean).join('\n');
+  }
+
+  function syncWhatsAppLink() {
+    if (!chatWhatsAppBtn) return;
+    chatWhatsAppBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildMessageSummary())}`;
+    syncWhatsAppAvailability();
+  }
+
+  function renderStep() {
+    if (!chatQuickOptions || !chatStepLabel) return;
+    chatQuickOptions.innerHTML = '';
+    const lang = currentLang();
+
+    if (state.step === 0) {
+      chatStepLabel.textContent = lang === 'en' ? 'Step 1/3 — Area' : 'Step 1/3 — Area di interesse';
+      getAreaOptions().forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chat-option-btn' + (state.area === opt ? ' is-selected' : '');
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          state.area = opt;
+          state.step1Done = true;
+          appendMessage('user', opt);
+          state.step = 1;
+          appendMessage('bot', lang === 'en' ? 'Which collaboration model fits best?' : 'Quale modalita di collaborazione preferisci?');
+          renderStep();
+        });
+        chatQuickOptions.appendChild(btn);
+      });
+    } else if (state.step === 1) {
+      chatStepLabel.textContent = lang === 'en' ? 'Step 2/3 — Collaboration' : 'Step 2/3 — Modalita';
+      getModeOptions().forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chat-option-btn' + (state.mode === opt ? ' is-selected' : '');
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          state.mode = opt;
+          state.step2Done = true;
+          appendMessage('user', opt);
+          state.step = 2;
+          appendMessage('bot', lang === 'en' ? 'Add a short note and click Send to complete Step 3/3. To enable WhatsApp, also confirm the Privacy Policy.' : 'Aggiungi una breve nota e clicca Invia per completare lo Step 3/3. Per abilitare WhatsApp è richiesta anche la presa visione della Privacy Policy.');
+          renderStep();
+        });
+        chatQuickOptions.appendChild(btn);
+      });
+    } else {
+      chatStepLabel.textContent = state.step3Done
+        ? (lang === 'en' ? 'Step 3/3 — Completed (Ready to send)' : 'Step 3/3 — Completato (Pronto per l’invio)')
+        : (lang === 'en' ? 'Step 3/3 — Send note to complete' : 'Step 3/3 — Invia una nota per completare');
+    }
+    syncWhatsAppLink();
+  }
+
+  function resetConversation() {
+    state.step = 0;
+    state.area = '';
+    state.mode = '';
+    state.summary = '';
+    state.name = '';
+    state.step1Done = false;
+    state.step2Done = false;
+    state.step3Done = false;
+    chatThread.innerHTML = '';
+    const lang = currentLang();
+    appendMessage('bot', lang === 'en'
+      ? 'Interactive static concierge: choose a topic to prepare a WhatsApp message.'
+      : 'Assistente statico interattivo: scegli un tema per preparare il messaggio WhatsApp.');
+    renderStep();
+  }
+
+  function handleComposerSubmit() {
+    if (!chatUserInput) return;
+    const raw = chatUserInput.value.trim();
+    if (!raw) {
+      if (state.step === 2 && state.step1Done && state.step2Done) {
+        state.step3Done = true;
+        renderStep();
+      } else {
+        syncWhatsAppLink();
+      }
+      return;
+    }
+    appendMessage('user', raw);
+    if (!state.summary) state.summary = raw; else state.name = raw;
+    chatUserInput.value = '';
+    if (state.step1Done && state.step2Done) {
+      state.step3Done = true;
+    }
+    state.step = 2;
+    renderStep();
+  }
+
+  function openChatModal(e) {
+    if (e) e.preventDefault();
+    if (chatThread.children.length === 0) resetConversation(); else syncWhatsAppLink();
+    chatModal.classList.add('open');
+  }
+
+  if (servicesGeneralCta) servicesGeneralCta.addEventListener('click', openChatModal);
+  if (navWhatsAppBtn) navWhatsAppBtn.addEventListener('click', openChatModal);
+
+  if (closeChatBtn) closeChatBtn.addEventListener('click', () => chatModal.classList.remove('open'));
+  chatModal.addEventListener('click', (e) => { if (e.target === chatModal) chatModal.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && chatModal.classList.contains('open')) chatModal.classList.remove('open'); });
+  if (chatSendBtn) chatSendBtn.addEventListener('click', handleComposerSubmit);
+  if (chatUserInput) chatUserInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleComposerSubmit(); } });
+  if (chatResetBtn) chatResetBtn.addEventListener('click', resetConversation);
+
+  if (chatWhatsAppBtn) {
+    chatWhatsAppBtn.addEventListener('click', (e) => {
+      if (!isWhatsAppAllowed()) {
+        e.preventDefault();
+        if (chatConsentNotice) chatConsentNotice.classList.add('is-invalid');
+        const errMsg = getI18nText(
+          'chat.form.errConsentAndSteps',
+          'Per abilitare WhatsApp devi: 1) confermare la Privacy Policy, 2) selezionare l\'area (Step 1/3), 3) selezionare la modalità (Step 2/3) e 4) cliccare Invia su Step 3/3.'
+        );
+        showToast(errMsg, 'error', 4500);
+      }
+    });
+  }
+
+  window.lcWhatsAppChat = {
+    syncAvailability: syncWhatsAppAvailability,
+    areAllStepsCompleted
+  };
+
+  syncWhatsAppAvailability();
+})();
+
+/* --- ScrollSpy: evidenziazione voce di menu attiva durante lo scroll --- */
+(function initNavScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .mobile-nav-list a[href^="#"]'));
+  if (navLinks.length === 0) return;
+
+  const sectionIds = Array.from(new Set(
+    navLinks
+      .map((a) => (a.getAttribute('href') || '').slice(1))
+      .filter(Boolean)
+  ));
+
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el) => Boolean(el));
+
+  if (sections.length === 0) return;
+
+  let activeId = null;
+  let scrollRafId = null;
+
+  function applyActiveLink(id) {
+    if (activeId === id) return;
+    activeId = id;
+
+    navLinks.forEach((link) => {
+      const hrefId = (link.getAttribute('href') || '').slice(1);
+      const isMatch = Boolean(id) && hrefId === id;
+
+      link.classList.toggle('is-active', isMatch);
+      if (hrefId === 'servizi') {
+        link.classList.toggle('is-active-service', isMatch);
+      }
+
+      if (isMatch) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function computeActiveSection() {
+    const navEl = document.querySelector('nav');
+    const navHeight = navEl ? navEl.getBoundingClientRect().height : 70;
+    const triggerOffset = navHeight + Math.min(window.innerHeight * 0.22, 160);
+    const scrollPos = window.scrollY + triggerOffset;
+
+    const docHeight = Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight
+    );
+    if (window.scrollY + window.innerHeight >= docHeight - 12) {
+      applyActiveLink(sections[sections.length - 1].id);
+      return;
+    }
+
+    const firstTop = sections[0].getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY + navHeight + 24 < firstTop) {
+      applyActiveLink(null);
+      return;
+    }
+
+    let currentId = sections[0].id;
+    for (let i = 0; i < sections.length; i++) {
+      const sec = sections[i];
+      const top = sec.getBoundingClientRect().top + window.scrollY;
+      if (top <= scrollPos) {
+        currentId = sec.id;
+      } else {
+        break;
+      }
+    }
+
+    applyActiveLink(currentId);
+  }
+
+  function scheduleCompute() {
+    if (scrollRafId !== null) return;
+    scrollRafId = requestAnimationFrame(() => {
+      scrollRafId = null;
+      computeActiveSection();
+    });
+  }
+
+  window.addEventListener('scroll', scheduleCompute, { passive: true });
+  window.addEventListener('resize', scheduleCompute, { passive: true });
+  window.addEventListener('hashchange', () => {
+    const hashId = (window.location.hash || '').slice(1);
+    if (hashId && sectionIds.includes(hashId)) {
+      applyActiveLink(hashId);
+    }
+    setTimeout(computeActiveSection, 120);
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetId = (link.getAttribute('href') || '').slice(1);
+      if (targetId) {
+        applyActiveLink(targetId);
+        setTimeout(computeActiveSection, 450);
+      }
+    });
+  });
+
+  computeActiveSection();
 })();
