@@ -1039,7 +1039,7 @@ section h2 {
   display: grid;
   grid-template-columns: 1.25fr 0.9fr;
   gap: 22px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .ai-panel {
@@ -1047,6 +1047,9 @@ section h2 {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 26px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .ai-panel h3 {
@@ -2189,4 +2192,290 @@ footer {
 .services-whatsapp-btn .whatsapp-icon {
   width: 22px;
   height: 22px;
+}
+
+/* --- Pulsante & Modal Registro Certificazioni --- */
+.cred-open-btn {
+  width: 100%;
+  justify-content: space-between;
+  padding: 14px 16px;
+}
+
+.certs-modal .cred-note {
+  margin-top: 0;
+}
+
+.certs-modal .cred-links-list {
+  max-height: 55vh;
+}
+
+/* --- Pulsanti Grafici con Thumbnail Certificati (25% opacita) --- */
+.certs-modal .modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding: 20px 24px 24px;
+}
+
+.certs-modal .cred-links-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-height: min(62vh, 560px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 10px 6px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.certs-modal .cred-links-list::-webkit-scrollbar {
+  width: 9px;
+}
+
+.certs-modal .cred-links-list::-webkit-scrollbar-track {
+  background: var(--bg-elevated);
+  border-radius: 999px;
+}
+
+.certs-modal .cred-links-list::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg-elevated);
+}
+
+.certs-modal .cred-links-list::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.cred-link.cred-thumb-btn {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 128px;
+  padding: 14px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cred-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.30;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.28s ease;
+  z-index: 1;
+}
+
+.cred-thumb-img.is-broken {
+  display: none;
+}
+
+.cred-link.cred-thumb-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 15, 23, 0.25) 0%,
+    rgba(11, 15, 23, 0.58) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-theme="light"] .cred-link.cred-thumb-btn::after {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+}
+
+.cred-link.cred-thumb-btn .cred-link-title {
+  position: relative;
+  z-index: 3;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.84rem;
+  line-height: 1.38;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+}
+
+[data-theme="light"] .cred-link.cred-thumb-btn .cred-link-title {
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.92);
+}
+
+.cred-link.cred-thumb-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(14, 165, 233, 0.45);
+}
+
+.cred-link.cred-thumb-btn:hover .cred-thumb-img {
+  opacity: 0.52;
+  transform: scale(1.04);
+}
+
+.cred-link.cred-thumb-btn:hover .cred-link-title {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .certs-modal .cred-links-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(136px, auto);
+    max-height: 60vh;
+    gap: 12px;
+  }
+  .cred-link.cred-thumb-btn {
+    flex: 0 0 auto;
+    min-height: 136px;
+    aspect-ratio: 4 / 3;
+  }
+  .cred-thumb-img {
+    height: 100%;
+    min-height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 560px) {
+  .certs-modal {
+    max-height: 92vh;
+  }
+  .certs-modal .modal-body {
+    padding: 16px;
+  }
+  .certs-modal .cred-links-list {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(150px, auto);
+    max-height: 64vh;
+    gap: 10px;
+    padding-right: 6px;
+  }
+  .cred-link.cred-thumb-btn {
+    flex: 0 0 auto;
+    min-height: 150px;
+    aspect-ratio: 16 / 10;
+    padding: 12px;
+  }
+  .cred-thumb-img {
+    height: 100%;
+    min-height: 100%;
+    object-fit: cover;
+  }
+}
+
+.ai-panel .service-actions {
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+.ai-panel .cred-open-btn.service-cta {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 18px;
+}
+
+/* --- Espansione Certificato in Primo Piano dentro certsModal --- */
+.certs-modal .modal-body {
+  position: relative;
+}
+
+.cert-expand-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 24px 24px;
+  background: rgba(11, 15, 23, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+[data-theme="light"] .cert-expand-overlay {
+  background: rgba(248, 250, 252, 0.8);
+}
+
+.cert-expand-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cert-expand-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  transform: scale(0.84);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.cert-expand-overlay.is-open .cert-expand-stage {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.cert-expand-img {
+  display: block;
+  max-width: 100%;
+  max-height: min(64vh, 560px);
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.75);
+  background: var(--bg-card);
+}
+
+.cert-expand-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 30;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(11, 15, 23, 0.84);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] .cert-expand-close {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-primary);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+}
+
+.cert-expand-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cert-expand-status {
+  min-width: 240px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
 }

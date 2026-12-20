@@ -440,48 +440,146 @@ if (contactForm && submitBtn) {
   });
 }
 
-/* --- Modal Anteprima Certificato (.jpg dalla cartella ./img) --- */
+/* --- Modal Registro Certificazioni --- */
+const certsModal = document.getElementById('certsModal');
+const openCertsBtn = document.getElementById('openCertsBtn');
+const closeCertsBtn = document.getElementById('closeCertsBtn');
+
+if (certsModal && openCertsBtn && closeCertsBtn) {
+  function syncCertThumbnails() {
+    certsModal.querySelectorAll('.cred-thumb-btn').forEach((btn) => {
+      const url = btn.dataset.pdfUrl;
+      if (!url) return;
+      let img = btn.querySelector('.cred-thumb-img');
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'cred-thumb-img';
+        img.alt = btn.dataset.pdfTitle || '';
+        img.decoding = 'async';
+        btn.prepend(img);
+      }
+      img.classList.remove('is-broken');
+      img.onerror = () => {
+        img.classList.add('is-broken');
+        btn.dataset.thumbError = '1';
+      };
+      img.onload = () => {
+        img.classList.remove('is-broken');
+        delete btn.dataset.thumbError;
+      };
+      if (img.getAttribute('src') !== url) {
+        img.src = url;
+      } else if (img.complete && img.naturalWidth === 0) {
+        img.src = url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now();
+      }
+    });
+  }
+
+  function openCertsModal() {
+    syncCertThumbnails();
+    certsModal.classList.add('open');
+  }
+  function closeCertsModal() { certsModal.classList.remove('open'); }
+
+  openCertsBtn.addEventListener('click', openCertsModal);
+  closeCertsBtn.addEventListener('click', closeCertsModal);
+  certsModal.addEventListener('click', (e) => {
+    if (e.target === certsModal) {
+      if (isCertExpanded()) {
+        closeExpandedCert();
+      } else {
+        closeCertsModal();
+      }
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && certsModal.classList.contains('open')) {
+      if (pdfModal && pdfModal.classList.contains('open')) return;
+      closeCertsModal();
+    }
+  });
+}
+
+/* --- Espansione Certificato in Primo Piano dentro certsModal --- */
+const certExpandOverlay = document.getElementById('certExpandOverlay');
+const certExpandImg = document.getElementById('certExpandImg');
+const certExpandStatus = document.getElementById('certExpandStatus');
+const certsModalTitle = document.getElementById('certsModalTitle');
+const defaultCertsModalTitle = certsModalTitle ? certsModalTitle.textContent : 'Registro delle certificazioni conseguite';
+
 const pdfModal = document.getElementById('pdfModal');
 const pdfModalTitle = document.getElementById('pdfModalTitle');
 const closePdfBtn = document.getElementById('closePdfBtn');
 const certJpgPreview = document.getElementById('certJpgPreview');
 const pdfStatus = document.getElementById('pdfStatus');
 
-function setPdfStatus(msg, isError = false) {
-  if (!pdfStatus) return;
-  pdfStatus.textContent = msg;
-  pdfStatus.classList.toggle('is-error', isError);
-  pdfStatus.hidden = !msg;
+function setCertExpandStatus(msg, isError = false) {
+  if (!certExpandStatus) return;
+  certExpandStatus.textContent = msg;
+  certExpandStatus.classList.toggle('is-error', isError);
+  certExpandStatus.hidden = !msg;
+}
+
+function decodeCertTitle(title) {
+  if (!title) return getI18nText('cert.title', 'Anteprima Certificato');
+  const ta = document.createElement('textarea');
+  ta.innerHTML = title;
+  return ta.value.replace(/\s*\([^)]*\)/g, '').trim();
+}
+
+function isCertExpanded() {
+  return Boolean(certExpandOverlay && certExpandOverlay.classList.contains('is-open'));
+}
+
+function closeExpandedCert() {
+  if (!certExpandOverlay) return;
+  certExpandOverlay.classList.remove('is-open');
+  certExpandOverlay.setAttribute('aria-hidden', 'true');
+  if (certsModalTitle) {
+    certsModalTitle.textContent = getI18nText('ai.drawer.title', defaultCertsModalTitle);
+  }
+  setTimeout(() => {
+    if (!certExpandOverlay.classList.contains('is-open')) {
+      certExpandOverlay.hidden = true;
+      if (certExpandImg) {
+        certExpandImg.hidden = true;
+        certExpandImg.removeAttribute('src');
+      }
+      setCertExpandStatus('');
+    }
+  }, 260);
 }
 
 function showCertificatePreview(url, title) {
-  if (!pdfModal || !certJpgPreview) return;
-  pdfModalTitle.textContent = title || getI18nText('cert.title', 'Anteprima Certificato');
-  certJpgPreview.hidden = true;
-  certJpgPreview.removeAttribute('src');
-  setPdfStatus(getI18nText('cert.loading', 'Caricamento certificato in corso...'));
-  pdfModal.classList.add('open');
-
-  certJpgPreview.onload = () => {
-    setPdfStatus('');
-    certJpgPreview.hidden = false;
-  };
-  certJpgPreview.onerror = () => {
-    const prefix = getI18nText('cert.errorPrefix', 'Impossibile caricare il certificato');
-    const suffix = getI18nText('cert.errorSuffix', 'Verifica che il file .jpg sia presente nella cartella img.');
-    setPdfStatus(`${prefix} "${title}". ${suffix}`, true);
-  };
-  certJpgPreview.src = url;
-}
-
-function closePdfModal() {
-  if (!pdfModal) return;
-  pdfModal.classList.remove('open');
-  if (certJpgPreview) {
-    certJpgPreview.hidden = true;
-    certJpgPreview.removeAttribute('src');
+  if (!certsModal || !certExpandOverlay || !certExpandImg) return;
+  if (!certsModal.classList.contains('open')) {
+    certsModal.classList.add('open');
   }
-  setPdfStatus('');
+  const decodedTitle = decodeCertTitle(title);
+  if (certsModalTitle) {
+    certsModalTitle.textContent = decodedTitle;
+  }
+
+  certExpandImg.hidden = true;
+  certExpandImg.removeAttribute('src');
+  setCertExpandStatus(getI18nText('cert.loading', 'Caricamento certificato in corso...'));
+
+  certExpandOverlay.hidden = false;
+  certExpandOverlay.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => {
+    certExpandOverlay.classList.add('is-open');
+  });
+
+  certExpandImg.onload = () => {
+    setCertExpandStatus('');
+    certExpandImg.hidden = false;
+  };
+  certExpandImg.onerror = () => {
+    const prefix = getI18nText('cert.errorPrefix', 'Impossibile caricare il certificato');
+    const suffix = getI18nText('cert.errorSuffix', 'Verifica che il file sia presente nella cartella img.');
+    setCertExpandStatus(`${prefix} "${decodedTitle}". ${suffix}`, true);
+  };
+  certExpandImg.src = url;
 }
 
 document.querySelectorAll('.cred-link[data-pdf-url]').forEach(btn => {
@@ -490,15 +588,55 @@ document.querySelectorAll('.cred-link[data-pdf-url]').forEach(btn => {
   });
 });
 
-if (closePdfBtn) closePdfBtn.addEventListener('click', closePdfModal);
-if (pdfModal) {
-  pdfModal.addEventListener('click', (e) => {
-    if (e.target === pdfModal) closePdfModal();
+if (certExpandOverlay) {
+  certExpandOverlay.addEventListener('click', (e) => {
+    if (e.target === certExpandOverlay || e.target === certExpandImg) {
+      closeExpandedCert();
+    }
   });
 }
+
+if (certsModal && closeCertsBtn) {
+  const origCloseCertsHandler = () => {
+    if (isCertExpanded()) {
+      closeExpandedCert();
+      return;
+    }
+    certsModal.classList.remove('open');
+  };
+  closeCertsBtn.replaceWith(closeCertsBtn.cloneNode(true));
+  const freshCloseCertsBtn = document.getElementById('closeCertsBtn');
+  if (freshCloseCertsBtn) {
+    freshCloseCertsBtn.addEventListener('click', origCloseCertsHandler);
+  }
+}
+
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && pdfModal && pdfModal.classList.contains('open')) closePdfModal();
+  if (e.key === 'Escape') {
+    if (isCertExpanded()) {
+      e.preventDefault();
+      closeExpandedCert();
+      return;
+    }
+    if (pdfModal && pdfModal.classList.contains('open')) {
+      pdfModal.classList.remove('open');
+    }
+  }
 });
+
+if (closePdfBtn && pdfModal) {
+  closePdfBtn.addEventListener('click', () => {
+    pdfModal.classList.remove('open');
+    if (certJpgPreview) {
+      certJpgPreview.hidden = true;
+      certJpgPreview.removeAttribute('src');
+    }
+    if (pdfStatus) {
+      pdfStatus.textContent = '';
+      pdfStatus.hidden = true;
+    }
+  });
+}
 
 /* --- Mappa Interattiva Competenze Informatiche -> Aziende --- */
 (function initSkillsMatrix() {
