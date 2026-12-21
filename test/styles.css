@@ -52,6 +52,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.25s ease, color 0.25s ease;
+  padding-top: 70px;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -67,8 +68,10 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
 
 /* --- Navbar --- */
 nav {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
   background: var(--nav-bg);
   backdrop-filter: blur(14px);
@@ -106,6 +109,25 @@ nav {
   font-weight: 800;
   letter-spacing: -0.04em;
   box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-mark--face {
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid var(--accent);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 2px var(--accent-glow), 0 6px 16px rgba(14, 165, 233, 0.28);
+}
+
+.brand-face-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform: scale(1.12);
+  display: block;
 }
 
 .nav-links {
@@ -1013,15 +1035,17 @@ section h2 {
   padding: 20px 24px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 20px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .services-footer-copy {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  flex: 1;
+  min-width: 0;
 }
 
 .services-footer-copy strong {
@@ -2478,4 +2502,57 @@ footer {
   border-radius: var(--radius-sm);
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
+}
+/* --- Sfondo statico confinato alla sola area del testo (opacità 25%) --- */
+body {
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100% - 48px, var(--max-w));
+  background-image: url('./img/background.jpeg');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+header.hero,
+main,
+footer,
+.modal-backdrop,
+.back-to-top,
+.toast {
+  position: relative;
+  z-index: 1;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 200;
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 120;
+}
+
+.toast {
+  position: fixed;
+  z-index: 300;
+}
+
+@media (max-width: 760px) {
+  body::before {
+    width: calc(100% - 32px);
+  }
 }
