@@ -36,7 +36,7 @@ if (mobileMenuBtn && mobileNavDrawer) {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 760) setMobileMenu(false);
+    if (window.innerWidth > 980) setMobileMenu(false);
   });
 }
 
