@@ -1,7 +1,7 @@
 
-/* --- Favicon sincronizzato su ./img/foto.jpeg --- */
+/* --- Favicon sincronizzato su ./img/foto_cv.jpg --- */
 (function syncFaviconPhotoJpeg() {
-  const faviconHref = './img/foto.jpeg';
+  const faviconHref = './img/foto_cv.jpg';
   const ensureLink = (rel, extraAttrs = {}) => {
     let link = document.querySelector(`link[rel="${rel}"]`);
     if (!link) {
