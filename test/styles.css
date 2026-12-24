@@ -2689,25 +2689,6 @@ body {
   text-overflow: ellipsis;
 }
 
-.ide-copy-btn {
-  flex-shrink: 0;
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  color: var(--text-secondary);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 6px;
-  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-  white-space: nowrap;
-}
-
-.ide-copy-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-glow);
-}
-
 .ide-tabs {
   display: flex;
   align-items: stretch;
@@ -2899,12 +2880,6 @@ body {
   }
   .ide-editor-body {
     font-size: 0.76rem;
-  }
-  .ide-tab > span:not(.ide-lang-badge) {
-    display: none;
-  }
-  .ide-tab.active > span:not(.ide-lang-badge) {
-    display: inline;
   }
 }
 

@@ -1,3 +1,23 @@
+
+/* --- Favicon sincronizzato su ./img/foto.jpeg --- */
+(function syncFaviconPhotoJpeg() {
+  const faviconHref = './img/foto.jpeg';
+  const ensureLink = (rel, extraAttrs = {}) => {
+    let link = document.querySelector(`link[rel="${rel}"]`);
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = rel;
+      document.head.appendChild(link);
+    }
+    link.type = 'image/jpeg';
+    link.href = faviconHref;
+    Object.entries(extraAttrs).forEach(([k, v]) => link.setAttribute(k, v));
+  };
+  ensureLink('icon', { sizes: 'any' });
+  ensureLink('shortcut icon');
+  ensureLink('apple-touch-icon');
+})();
+
 /* --- Anno corrente nel footer --- */
 const yearEl = document.getElementById('currentYear');
 if (yearEl) {

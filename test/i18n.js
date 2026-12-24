@@ -190,11 +190,11 @@
           "filter.frontend": "Frontend",
           "filter.leadership": "Architettura & Leadership",
           "filter.tabListLabel": "Filtra competenze",
-          "footer.text": "lucachiarenza.github.io • World Digital Advanced - Solutions Engineering Scalable Innovation (Full Stack Developer & Analyst | .NET & AI Solutions Architect)",
+          "footer.text": "lucachiarenza.github.io • World Digital Advanced Solutions - Engineering Scalable Innovation (Full Stack Developer & Analyst | .NET & AI Solutions Architect)",
           "hero.cta.cv": "Curriculum Vitae",
           "hero.cta.letter": "Lettera di Presentazione",
           "hero.cvHref": "./ChiarenzaLuca_CV.pdf",
-          "hero.role": "World Digital Advanced • Solutions Engineering Scalable Innovation<br>Full Stack Developer &amp; Analyst | .NET &amp; AI Solutions Architect",
+          "hero.role": "World Digital Advanced Solutions • Engineering Scalable Innovation<br>Full Stack Developer &amp; Analyst | .NET &amp; AI Solutions Architect",
           "hero.summary": "Oltre <strong>25 anni di esperienza</strong> nella progettazione, analisi e sviluppo di soluzioni software desktop, web ed enterprise ad alta complessità.<br><br>Ho maturato quasi vent'anni come <strong>Senior Software Developer &amp; Analyst</strong> su piattaforme gestionali, fiscali e documentali — guidando team tecnici, formando sviluppatori junior e presidiando il supporto enterprise di secondo livello — per poi estendere le competenze alla <strong>robotica e automazione industriale</strong> (.NET, Python, Angular, React, TypeScript, Docker) e alla progettazione certificata (ProfessionAI) di <strong>sistemi RAG, AI Agents e architetture multi-agente</strong> orientati al presidio completo del ciclo di vita del software.<br><br>Ho un approccio orientato al miglioramento continuo, unito a solidità metodologica e flessibilità nell'adattamento a contesti tecnologici eterogenei, che mi consente di presidiare con efficacia l'intero ciclo di vita del software, dall'analisi dei requisiti fino al rilascio in produzione e all'evoluzione dei sistemi.",
           "letter.eyebrow": "Cover Letter",
           "letter.heading": "Sintesi delle competenze chiave",
@@ -220,7 +220,7 @@
           "matrix.selectedPrefix": "Competenza selezionata:",
           "matrix.title": "Seleziona una competenza informatica per evidenziare dove l'hai svolta",
           "meta.desc": "Portfolio professionale di Luca Chiarenza — Oltre 25 anni di esperienza in architetture software enterprise, ecosistema .NET, Full Stack Development, automazione industriale e Agentic AI.",
-          "meta.title": "Luca Chiarenza | World Digital Advanced • Solutions Engineering Scalable Innovation (Full Stack Developer &amp; Analyst • .NET &amp; AI Solutions Architect)",
+          "meta.title": "Luca Chiarenza | World Digital Advanced Solutions - Engineering Scalable Innovation (Full Stack Developer &amp; Analyst • .NET &amp; AI Solutions Architect)",
           "metrics.1": "Anni nell'ingegneria e analisi del software enterprise",
           "metrics.2": "Anni in piattaforme fiscali, contabili e documentali",
           "metrics.3": "Architetture multi-agente, AI Agents e Data Science",
@@ -303,7 +303,6 @@
           "tag.teamCodeLead": "<svg class=\"tag-icon\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#7C3AED\"/><path fill=\"#fff\" d=\"M12 5.2l2.1 4.2 4.7.7-3.4 3.3.8 4.6L12 15.9l-4.2 2.2.8-4.6-3.4-3.3 4.7-.7L12 5.2z\"/></svg>Team &amp; Code Leadership",
           "tag.techStaffCoord": "Coordinamento Personale Tecnico",
           "toast.copied": "Email copiata negli appunti!",
-          "ide.copy": "Copia codice",
           "ide.copied": "Snippet copiato negli appunti!",
           "ide.explorer": "EXPLORER",
           "ide.eyebrow": "00 // IDE Workspace",
@@ -311,6 +310,11 @@
           "ide.status.copyright": "&copy; <span id=\"currentYear\">2026</span> Luca Chiarenza",
           "ide.status.ready": "Pronto",
           "ide.title": "Ambiente di Sviluppo Interattivo",
+          "ide.tab.csharp.title": "C# (.NET)",
+          "ide.tab.angular.title": "Angular",
+          "ide.tab.react.title": "React (TSX)",
+          "ide.tab.python.title": "Python",
+          "ide.tab.typescript.title": "TypeScript",
           "top.title": "Torna in alto (TOP)"
       },
       "en": {
@@ -488,11 +492,11 @@
           "filter.frontend": "Frontend",
           "filter.leadership": "Architecture & Leadership",
           "filter.tabListLabel": "Filter skills",
-          "footer.text": "lucachiarenza.github.io • World Digital Advanced - Solutions Engineering Scalable Innovation (Full Stack Developer & Analyst | .NET & AI Solutions Architect)",
+          "footer.text": "lucachiarenza.github.io • World Digital Advanced Solutions - Engineering Scalable Innovation (Full Stack Developer & Analyst | .NET & AI Solutions Architect)",
           "hero.cta.cv": "Curriculum Vitae",
           "hero.cta.letter": "Cover Letter",
           "hero.cvHref": "./ChiarenzaLuca_CV-ENG.pdf",
-          "hero.role": "World Digital Advanced • Solutions Engineering Scalable Innovation<br>Full Stack Developer &amp; Analyst | .NET &amp; AI Solutions Architect",
+          "hero.role": "World Digital Advanced Solutions • Engineering Scalable Innovation<br>Full Stack Developer &amp; Analyst | .NET &amp; AI Solutions Architect",
           "hero.summary": "Over <strong>25 years of experience</strong> in designing, analyzing, and developing high-complexity desktop, web, and enterprise software solutions.<br><br>I spent nearly twenty years as a <strong>Senior Software Developer &amp; Analyst</strong> on management, tax, and document platforms — leading technical teams, mentoring junior developers, and overseeing level-two enterprise support — before expanding my expertise into <strong>robotics and industrial automation</strong> (.NET, Python, Angular, React, TypeScript, Docker) and the certified design (ProfessionAI) of <strong>RAG systems, AI Agents, and multi-agent architectures</strong> focused on end-to-end software lifecycle governance.<br><br>My approach is driven by continuous improvement, combined with methodological rigor and adaptability to heterogeneous technological environments, enabling me to effectively oversee the entire software lifecycle from requirements analysis to production release and system evolution.",
           "letter.eyebrow": "Cover Letter",
           "letter.heading": "Summary of key competencies",
@@ -518,7 +522,7 @@
           "matrix.selectedPrefix": "Selected skill:",
           "matrix.title": "Select an IT skill to highlight where it was applied",
           "meta.desc": "Professional portfolio of Luca Chiarenza — Over 25 years of experience in enterprise software architectures, .NET ecosystem, Full Stack Development, industrial automation, and Agentic AI.",
-          "meta.title": "Luca Chiarenza | World Digital Advanced • Solutions Engineering Scalable Innovation (Full Stack Developer &amp; Analyst • .NET &amp; AI Solutions Architect)",
+          "meta.title": "Luca Chiarenza | World Digital Advanced Solutions - Engineering Scalable Innovation (Full Stack Developer &amp; Analyst • .NET &amp; AI Solutions Architect)",
           "metrics.1": "Years in enterprise software engineering and analysis",
           "metrics.2": "Years in tax, accounting, and document platforms",
           "metrics.3": "Multi-agent architectures, AI Agents, and Data Science",
@@ -601,7 +605,6 @@
           "tag.teamCodeLead": "<svg class=\"tag-icon\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#7C3AED\"/><path fill=\"#fff\" d=\"M12 5.2l2.1 4.2 4.7.7-3.4 3.3.8 4.6L12 15.9l-4.2 2.2.8-4.6-3.4-3.3 4.7-.7L12 5.2z\"/></svg>Team &amp; Code Leadership",
           "tag.techStaffCoord": "Technical Staff Coordination",
           "toast.copied": "Email copied to clipboard!",
-          "ide.copy": "Copy code",
           "ide.copied": "Snippet copied to clipboard!",
           "ide.explorer": "EXPLORER",
           "ide.eyebrow": "00 // IDE Workspace",
@@ -609,6 +612,11 @@
           "ide.status.copyright": "&copy; <span id=\"currentYear\">2026</span> Luca Chiarenza",
           "ide.status.ready": "Ready",
           "ide.title": "Interactive Dev Environment",
+          "ide.tab.csharp.title": "C# (.NET)",
+          "ide.tab.angular.title": "Angular",
+          "ide.tab.react.title": "React (TSX)",
+          "ide.tab.python.title": "Python",
+          "ide.tab.typescript.title": "TypeScript",
           "top.title": "Back to top (TOP)"
       }
   };
@@ -707,10 +715,6 @@
     if (metaTitleEl && dict['meta.title']) {
       document.title = metaTitleEl.textContent.trim();
     }
-    if (typeof window.lcRefreshIdeLabels === 'function') {
-      window.lcRefreshIdeLabels();
-    }
-
   }
 
   function normalizeLangCode(raw) {
