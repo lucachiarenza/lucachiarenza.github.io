@@ -1581,6 +1581,14 @@ footer {
   color: var(--text-muted);
 }
 
+.shinystat-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px auto 0;
+  width: 100%;
+}
+
 /* --- Modals --- */
 .modal-backdrop {
   position: fixed;
@@ -2695,8 +2703,11 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   background: var(--bg-elevated);
-  border-bottom: 1px solid var(--border);
   scrollbar-width: thin;
+}
+
+.ide-window.is-open .ide-tabs {
+  border-bottom: 1px solid var(--border);
 }
 
 .ide-tab {
@@ -2754,6 +2765,12 @@ body {
 [data-theme="light"] .ide-lang--ng { color: #dc2626; }
 [data-theme="light"] .ide-lang--ts { color: #2563eb; }
 
+/* Breadcrumb e editor nascosti finché non viene cliccato un <button class="ide-tab"> */
+.ide-window:not(.is-open) .ide-breadcrumb,
+.ide-window:not(.is-open) .ide-editor-body {
+  display: flex;
+}
+
 .ide-breadcrumb {
   display: flex;
   align-items: center;
@@ -2778,7 +2795,6 @@ body {
   font-size: 0.83rem;
   line-height: 1.6;
 }
-
 .ide-gutter {
   user-select: none;
   text-align: right;
@@ -2789,7 +2805,6 @@ body {
   white-space: pre;
   flex-shrink: 0;
 }
-
 .ide-code {
   margin: 0;
   padding: 0 18px;

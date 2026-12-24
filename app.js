@@ -1,3 +1,23 @@
+
+/* --- Favicon sincronizzato su ./img/foto_cv.jpg --- */
+(function syncFaviconPhotoJpeg() {
+  const faviconHref = './img/foto_cv.jpg';
+  const ensureLink = (rel, extraAttrs = {}) => {
+    let link = document.querySelector(`link[rel="${rel}"]`);
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = rel;
+      document.head.appendChild(link);
+    }
+    link.type = 'image/jpeg';
+    link.href = faviconHref;
+    Object.entries(extraAttrs).forEach(([k, v]) => link.setAttribute(k, v));
+  };
+  ensureLink('icon', { sizes: 'any' });
+  ensureLink('shortcut icon');
+  ensureLink('apple-touch-icon');
+})();
+
 /* --- Anno corrente nel footer --- */
 const yearEl = document.getElementById('currentYear');
 if (yearEl) {
@@ -36,7 +56,7 @@ if (mobileMenuBtn && mobileNavDrawer) {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 980) setMobileMenu(false);
+    if (window.innerWidth > 760) setMobileMenu(false);
   });
 }
 
@@ -662,26 +682,146 @@ if (closePdfBtn && pdfModal) {
   syncToggleLabel();
 
   const skillCatalog = [
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: '.NET (C#, VB.NET)', matchers: ['.net', 'c#', 'vb.net', 'asp.net'] },
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: 'VB6', matchers: ['vb6'] },
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: 'Python', matchers: ['python'] },
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: 'Angular', matchers: ['angular'] },
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: 'React', matchers: ['react'] },
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: 'TypeScript', matchers: ['typescript'] },
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: 'JavaScript', matchers: ['javascript'] },
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: 'Node.js', matchers: ['node.js'] },
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: 'PHP', matchers: ['php'] },
-    { group: 'Linguaggi & Framework', groupKey: 'matrix.grp.lang', label: 'HTML5 / CSS3', matchers: ['html', 'css'] },
-    { group: 'Database & DevOps', groupKey: 'matrix.grp.db', label: 'SQL Server', matchers: ['sql server'] },
-    { group: 'Database & DevOps', groupKey: 'matrix.grp.db', label: 'MariaDB / MySQL', matchers: ['mariadb', 'mysql'] },
-    { group: 'Database & DevOps', groupKey: 'matrix.grp.db', label: 'SQLite', matchers: ['sqlite'] },
-    { group: 'Database & DevOps', groupKey: 'matrix.grp.db', label: 'MongoDB', matchers: ['mongodb'] },
-    { group: 'Database & DevOps', groupKey: 'matrix.grp.db', label: 'Docker', matchers: ['docker'] },
-    { group: 'Domini & Integrazioni', groupKey: 'matrix.grp.domain', label: 'Automazione & Robotica', matchers: ['robotica', 'automazione'] },
-    { group: 'Domini & Integrazioni', groupKey: 'matrix.grp.domain', label: 'AI & Agentic Engineering', matchers: ['ai-first', 'rag', 'ai'] },
-    { group: 'Domini & Integrazioni', groupKey: 'matrix.grp.domain', label: 'Fiscale / Contabile / Documentale', matchers: ['fiscale', 'contabile', 'documentale'] },
-    { group: 'Domini & Integrazioni', groupKey: 'matrix.grp.domain', label: 'Navitaire & LowCost', matchers: ['navitaire', 'lowcost'] },
-    { group: 'Domini & Integrazioni', groupKey: 'matrix.grp.domain', label: 'AutoCAD 2D/3D', matchers: ['autocad'] }
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: '.NET (C#, VB.NET)',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#512BD4"/><text x="12" y="16" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">.NET</text></svg>',
+      matchers: ['.net', 'c#', 'vb.net', 'asp.net']
+    },
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: 'VB6',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#005A9C"/><text x="12" y="16" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">VB6</text></svg>',
+      matchers: ['vb6']
+    },
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: 'Python',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#3776AB" d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v1.9h4v.6H6.2S3 5.9 3 10.1s2.8 4 2.8 4h1.7v-2s-.1-2.8 2.8-2.8h4.8s2.7 0 2.7-2.6V4.5S18.2 2 11.9 2zm-1.6 1.6a.8.8 0 110 1.6.8.8 0 010-1.6z"/><path fill="#FFD43B" d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-1.9h-4v-.6h5.9s3.2.4 3.2-3.8-2.8-4-2.8-4h-1.7v2s.1 2.8-2.8 2.8H8.9s-2.7 0-2.7 2.6v2.2S5.8 22 12.1 22zm1.6-1.6a.8.8 0 110-1.6.8.8 0 010 1.6z"/></svg>',
+      matchers: ['python']
+    },
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: 'Angular',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#DD0031" d="M12 2L2.5 5.4 4 18l8 4 8-4 1.5-12.6L12 2z"/><path fill="#C3002F" d="M12 2v20l8-4 1.5-12.6L12 2z"/><path fill="#fff" d="M12 4.8L6.5 17h2l1.1-2.8h4.8l1.1 2.8h2L12 4.8zm1.6 7.5h-3.2L12 8.2l1.6 4.1z"/></svg>',
+      matchers: ['angular']
+    },
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: 'React',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="#61DAFB"/><g fill="none" stroke="#61DAFB" stroke-width="1.4"><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></g></svg>',
+      matchers: ['react']
+    },
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: 'TypeScript',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#3178C6"/><text x="14" y="18.5" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">TS</text></svg>',
+      matchers: ['typescript']
+    },
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: 'JavaScript',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#F7DF1E"/><text x="14.5" y="18.5" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" fill="#000" text-anchor="middle">JS</text></svg>',
+      matchers: ['javascript']
+    },
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: 'Node.js',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#339933" d="M12 2l8.7 5v10L12 22l-8.7-5V7L12 2z"/><text x="12" y="15.2" font-family="Inter,sans-serif" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle">JS</text></svg>',
+      matchers: ['node.js']
+    },
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: 'PHP',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><ellipse cx="12" cy="12" rx="11" ry="6.5" fill="#777BB4"/><text x="12" y="14.5" font-family="Inter,sans-serif" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle">PHP</text></svg>',
+      matchers: ['php']
+    },
+    {
+      group: 'Linguaggi & Framework',
+      groupKey: 'matrix.grp.lang',
+      label: 'HTML5 / CSS3',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#E34F26" d="M1.5 2l1.1 14L8 17.5l5.4-1.5L14.5 2h-13z"/><path fill="#1572B6" d="M9.5 6.5l1.1 14L16 22l5.4-1.5 1.1-14h-13z"/><path fill="#fff" d="M12.5 10.5h7l-.3 2.2h-4.5l.2 2h4.1l-.4 4.2L16 19.7l-2.6-.8-.2-2h1.8l.1 1 .9.3.9-.3.2-1.6h-4.3l-.3-5.8z"/></svg>',
+      matchers: ['html', 'css']
+    },
+    {
+      group: 'Database & DevOps',
+      groupKey: 'matrix.grp.db',
+      label: 'SQL Server',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3" fill="#CC2927"/><path fill="#CC2927" d="M4 5.5v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4c0 1.7-3.6 3-8 3s-8-1.3-8-3zm0 6v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4c0 1.7-3.6 3-8 3s-8-1.3-8-3zm0 6v1c0 1.7 3.6 3 8 3s8-1.3 8-3v-1c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/></svg>',
+      matchers: ['sql server']
+    },
+    {
+      group: 'Database & DevOps',
+      groupKey: 'matrix.grp.db',
+      label: 'MariaDB / MySQL',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3" fill="#003545"/><path fill="#008BB9" d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/><circle cx="15.5" cy="13.5" r="1.4" fill="#fff"/></svg>',
+      matchers: ['mariadb', 'mysql']
+    },
+    {
+      group: 'Database & DevOps',
+      groupKey: 'matrix.grp.db',
+      label: 'SQLite',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="3" fill="#0F80CC"/><path fill="#fff" d="M15.8 5.2c-2.6 1.7-4.8 5.4-5.7 9.6-.4 1.8-.4 3.4-.2 4.6l1.2-1.1c.2-1.8.8-4.5 2.2-7.1 1.1-2 2.4-3.7 3.7-4.9l-1.2-1.1z"/></svg>',
+      matchers: ['sqlite']
+    },
+    {
+      group: 'Database & DevOps',
+      groupKey: 'matrix.grp.db',
+      label: 'MongoDB',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#47A248" d="M12 2s5.5 4.8 5.5 11.2c0 4.4-2.8 7.3-4.7 8.4l-.8.4-.8-.4c-1.9-1.1-4.7-4-4.7-8.4C6.5 6.8 12 2 12 2z"/><path fill="#fff" opacity=".35" d="M12 2v19.6l.8-.4c1.9-1.1 4.7-4 4.7-8.4C17.5 6.8 12 2 12 2z"/></svg>',
+      matchers: ['mongodb']
+    },
+    {
+      group: 'Database & DevOps',
+      groupKey: 'matrix.grp.db',
+      label: 'Docker',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#2496ED" d="M13 4h2.5v2.5H13V4zm-3 0h2.5v2.5H10V4zm0 3h2.5v2.5H10V7zM7 7h2.5v2.5H7V7zm6 0h2.5v2.5H13V7zM4 10h2.5v2.5H4V10zm3 0h2.5v2.5H7V10zm3 0h2.5v2.5H10V10zm3 0h2.5v2.5H13V10zm8.6 2.1c-.6-.4-1.6-.6-2.4-.5-.2-.9-.8-1.6-1.5-2.1l-.4-.3-.3.4c-.5.7-.6 1.8-.4 2.7-.4.2-1 .5-1.9.5H2.2c-.2 1.2-.1 2.5.4 3.7.8 1.9 2.4 3.1 4.8 3.5.9.1 1.8.2 2.7.2 3.4 0 6.5-1.3 8.5-4.3.7-1.1 1.2-2.2 1.5-3.4l.1-.3-.6-.1z"/></svg>',
+      matchers: ['docker']
+    },
+    {
+      group: 'Domini & Integrazioni',
+      groupKey: 'matrix.grp.domain',
+      label: 'Automazione & Robotica',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0F766E"/><circle cx="9" cy="11" r="1.6" fill="#fff"/><circle cx="15" cy="11" r="1.6" fill="#fff"/><path fill="#fff" d="M11 4.5h2V7h3a2 2 0 012 2v7.5a2 2 0 01-2 2H8a2 2 0 01-2-2V9a2 2 0 012-2h3V4.5zm-2 10.5h6v1.8H9V15z"/></svg>',
+      matchers: ['robotica', 'automazione']
+    },
+    {
+      group: 'Domini & Integrazioni',
+      groupKey: 'matrix.grp.domain',
+      label: 'AI & Agentic Engineering',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#6366F1"/><circle cx="9" cy="10" r="1.6" fill="#fff"/><circle cx="15" cy="10" r="1.6" fill="#fff"/><path fill="#fff" d="M11 4h2v2.2h3.5A2.5 2.5 0 0119 8.7v8.8a2.5 2.5 0 01-2.5 2.5h-9A2.5 2.5 0 015 17.5V8.7a2.5 2.5 0 012.5-2.5H11V4zm-2.5 11.5h7v1.7h-7v-1.7z"/></svg>',
+      matchers: ['ai-first', 'rag', 'ai']
+    },
+    {
+      group: 'Domini & Integrazioni',
+      groupKey: 'matrix.grp.domain',
+      label: 'Fiscale / Contabile / Documentale',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0369A1"/><path fill="#fff" d="M7 5h7l3 3v11H7V5zm7 1.5V9h2.5L14 6.5zM9.5 12h5v1.5h-5V12zm0 3h5v1.5h-5V15z"/></svg>',
+      matchers: ['fiscale', 'contabile', 'documentale']
+    },
+    {
+      group: 'Domini & Integrazioni',
+      groupKey: 'matrix.grp.domain',
+      label: 'Navitaire & LowCost',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0EA5E9"/><path fill="#fff" d="M17.5 8.5L13 13l1.5 5-1.3.7-2.5-4.1-2.7 2.7v1.7H7l-1-2-2-1v-1h1.7l2.7-2.7-4.1-2.5.7-1.3 5 1.5 4.5-4.5c.8-.8 2.2-.8 3 0s.8 2.2 0 3z"/></svg>',
+      matchers: ['navitaire', 'lowcost']
+    },
+    {
+      group: 'Domini & Integrazioni',
+      groupKey: 'matrix.grp.domain',
+      label: 'AutoCAD 2D/3D',
+      icon: '<svg class="tag-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#E51937"/><path fill="#fff" d="M12 4.5L5.8 19h2.6l1.3-3.2h4.6l1.3 3.2h2.6L12 4.5zm-1.4 9L12 9.9l1.4 3.6h-2.8z"/></svg>',
+      matchers: ['autocad']
+    }
   ];
 
   let selectedSkill = null;
@@ -725,7 +865,7 @@ if (closePdfBtn && pdfModal) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'matrix-skill-btn' + (selectedSkill === skill.label ? ' active' : '');
-        btn.textContent = skill.label;
+        btn.innerHTML = `${skill.icon || ''}<span>${skill.label}</span>`;
         btn.setAttribute('aria-pressed', selectedSkill === skill.label ? 'true' : 'false');
         btn.addEventListener('click', () => {
           selectedSkill = (selectedSkill === skill.label) ? null : skill.label;
@@ -1398,4 +1538,408 @@ if (contactForm) {
   });
 
   computeActiveSection();
+})();
+
+/* --- Timeline Accordion: articoli compressi di default, espansione con transizione 10% -> 100% --- */
+(function initTimelineAccordion() {
+  const items = Array.from(document.querySelectorAll('#esperienza .timeline-item'));
+  if (items.length === 0) return;
+
+  function setItemExpanded(item, expanded) {
+    const trigger = item.querySelector('.timeline-top');
+    const body = item.querySelector('.timeline-body');
+    if (!trigger || !body) return;
+
+    item.classList.toggle('is-expanded', expanded);
+    trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+
+    if (expanded) {
+      body.style.maxHeight = body.scrollHeight + 'px';
+    } else {
+      body.style.maxHeight = '0px';
+    }
+  }
+
+  items.forEach((item) => {
+    const trigger = item.querySelector('.timeline-top');
+    const body = item.querySelector('.timeline-body');
+    if (!trigger || !body) return;
+
+    setItemExpanded(item, false);
+
+    function toggle() {
+      const isExpanded = item.classList.contains('is-expanded');
+      setItemExpanded(item, !isExpanded);
+    }
+
+    trigger.addEventListener('click', toggle);
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    items.forEach((item) => {
+      if (item.classList.contains('is-expanded')) {
+        const body = item.querySelector('.timeline-body');
+        if (body) body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+})();
+
+
+/* --- ShinyStat: verifica, centratura e supporto caricamento script --- */
+(function initShinyStatSupport() {
+  const shinystatSlot = document.querySelector('.shinystat-slot');
+  if (!shinystatSlot) return;
+
+  const centerChildren = () => {
+    shinystatSlot.style.display = 'flex';
+    shinystatSlot.style.justifyContent = 'center';
+    shinystatSlot.style.alignItems = 'center';
+    shinystatSlot.style.marginLeft = 'auto';
+    shinystatSlot.style.marginRight = 'auto';
+    Array.from(shinystatSlot.children).forEach((child) => {
+      if (child.tagName === 'SCRIPT') return;
+      child.style.marginLeft = 'auto';
+      child.style.marginRight = 'auto';
+      if (child.tagName === 'IMG') {
+        child.style.display = 'block';
+      }
+    });
+  };
+
+  centerChildren();
+  const observer = new MutationObserver(centerChildren);
+  observer.observe(shinystatSlot, { childList: true, subtree: true });
+
+  window.lcShinyStat = {
+    isLoaded: () => Boolean(document.querySelector('script[src*="codice.shinystat.com"]')),
+    slot: shinystatSlot,
+    recenter: centerChildren
+  };
+})();
+
+/* --- IDE Workspace & Typewriter (10 righe) --- */
+(function initIdeWorkspaceTypewriter() {
+  const TARGET_LINES = 10;
+
+  const snippets = {
+    default: {
+      file: '',
+      mode: 'Plain Text',
+      raw: ['','','','','','','','','',''].join('\n'),
+      html: ['','','','','','','','','',''].join('\n')
+    },
+    csharp: {
+      file: 'Program.cs',
+      mode: 'C# (.NET)',
+      raw: [
+        '// .NET Enterprise & Industrial Automation',
+        'public sealed class DeveloperProfile',
+        '{',
+        '    public string Name => "Luca Chiarenza";',
+        '    public int YearsOfExperience => 25;',
+        '    public string[] CoreStack => ["C#", ".NET", "SQL Server", "Docker"];',
+        '    public Solution BuildEnterpriseApp(Requirements req)',
+        '        => Architecture.Design(req).WithAI("RAG & Multi-Agent");',
+        '    public bool ReadyForScale => true;',
+        '}'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm">// .NET Enterprise &amp; Industrial Automation</span>',
+        '<span class="tok-kw">public sealed class</span> <span class="tok-type">DeveloperProfile</span>',
+        '{',
+        '    <span class="tok-kw">public string</span> <span class="tok-prop">Name</span> =&gt; <span class="tok-str">"Luca Chiarenza"</span>;',
+        '    <span class="tok-kw">public int</span> <span class="tok-prop">YearsOfExperience</span> =&gt; <span class="tok-num">25</span>;',
+        '    <span class="tok-kw">public string</span>[] <span class="tok-prop">CoreStack</span> =&gt; [<span class="tok-str">"C#"</span>, <span class="tok-str">".NET"</span>, <span class="tok-str">"SQL Server"</span>, <span class="tok-str">"Docker"</span>];',
+        '    <span class="tok-kw">public</span> <span class="tok-type">Solution</span> <span class="tok-fn">BuildEnterpriseApp</span>(<span class="tok-type">Requirements</span> req)',
+        '        =&gt; <span class="tok-type">Architecture</span>.<span class="tok-fn">Design</span>(req).<span class="tok-fn">WithAI</span>(<span class="tok-str">"RAG &amp; Multi-Agent"</span>);',
+        '    <span class="tok-kw">public bool</span> <span class="tok-prop">ReadyForScale</span> =&gt; <span class="tok-kw">true</span>;',
+        '}'
+      ].join('\n')
+    },
+    python: {
+      file: 'agent_pipeline.py',
+      mode: 'Python (AI / RAG)',
+      raw: [
+        '# AI Solutions Architect — RAG & Multi-Agent Pipeline',
+        'class AgenticWorkflow:',
+        '    def __init__(self, architect: str = "Luca Chiarenza"):',
+        '        self.architect = architect',
+        '        self.stack = ["Python", "RAG", "AI Agents", "Data Science"]',
+        '    def run(self, query: str) -> dict:',
+        '        context = self.retrieve_enterprise_docs(query)',
+        '        return {"status": "ready", "verified": True, "context": context}',
+        '    def health(self) -> str:',
+        '        return "ok"'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm"># AI Solutions Architect — RAG &amp; Multi-Agent Pipeline</span>',
+        '<span class="tok-kw">class</span> <span class="tok-type">AgenticWorkflow</span>:',
+        '    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(self, architect: <span class="tok-type">str</span> = <span class="tok-str">"Luca Chiarenza"</span>):',
+        '        self.architect = architect',
+        '        self.stack = [<span class="tok-str">"Python"</span>, <span class="tok-str">"RAG"</span>, <span class="tok-str">"AI Agents"</span>, <span class="tok-str">"Data Science"</span>]',
+        '    <span class="tok-kw">def</span> <span class="tok-fn">run</span>(self, query: <span class="tok-type">str</span>) -&gt; <span class="tok-type">dict</span>:',
+        '        context = self.<span class="tok-fn">retrieve_enterprise_docs</span>(query)',
+        '        <span class="tok-kw">return</span> {<span class="tok-str">"status"</span>: <span class="tok-str">"ready"</span>, <span class="tok-str">"verified"</span>: <span class="tok-kw">True</span>, <span class="tok-str">"context"</span>: context}',
+        '    <span class="tok-kw">def</span> <span class="tok-fn">health</span>(self) -&gt; <span class="tok-type">str</span>:',
+        '        <span class="tok-kw">return</span> <span class="tok-str">"ok"</span>'
+      ].join('\n')
+    },
+    react: {
+      file: 'Portfolio.tsx',
+      mode: 'React (TSX)',
+      raw: [
+        '// Modern Frontend & Dashboards (React + TypeScript)',
+        "import React from 'react';",
+        'export const Portfolio: React.FC = () => (',
+        '  <Workspace theme="adaptive" experience="25+ years">',
+        '    <Service title="Desktop & Web Enterprise" stack={[".NET", "React"]} />',
+        '    <Service title="AI-First Adoption" stack={["RAG", "Multi-Agent"]} />',
+        '    <Status ready={true} />',
+        '  </Workspace>',
+        ');',
+        '// End of component'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm">// Modern Frontend &amp; Dashboards (React + TypeScript)</span>',
+        '<span class="tok-kw">import</span> React <span class="tok-kw">from</span> <span class="tok-str">\'react\'</span>;',
+        '<span class="tok-kw">export const</span> <span class="tok-type">Portfolio</span>: React.<span class="tok-type">FC</span> = () =&gt; (',
+        '  &lt;<span class="tok-type">Workspace</span> <span class="tok-prop">theme</span>=<span class="tok-str">"adaptive"</span> <span class="tok-prop">experience</span>=<span class="tok-str">"25+ years"</span>&gt;',
+        '    &lt;<span class="tok-type">Service</span> <span class="tok-prop">title</span>=<span class="tok-str">"Desktop &amp; Web Enterprise"</span> <span class="tok-prop">stack</span>={[<span class="tok-str">".NET"</span>, <span class="tok-str">"React"</span>]} /&gt;',
+        '    &lt;<span class="tok-type">Service</span> <span class="tok-prop">title</span>=<span class="tok-str">"AI-First Adoption"</span> <span class="tok-prop">stack</span>={[<span class="tok-str">"RAG"</span>, <span class="tok-str">"Multi-Agent"</span>]} /&gt;',
+        '    &lt;<span class="tok-type">Status</span> <span class="tok-prop">ready</span>={<span class="tok-kw">true</span>} /&gt;',
+        '  &lt;/<span class="tok-type">Workspace</span>&gt;',
+        ');',
+        '<span class="tok-comm">// End of component</span>'
+      ].join('\n')
+    },
+    angular: {
+      file: 'profile.component.ts',
+      mode: 'Angular',
+      raw: [
+        '// Enterprise Web UI (Angular)',
+        "@Component({",
+        "  selector: 'app-profile',",
+        '  standalone: true',
+        '})',
+        'export class ProfileComponent {',
+        "  readonly role = 'Full Stack Developer & Analyst';",
+        "  readonly mobility = 'Nazionale / Remoto';",
+        "  readonly skills = ['Angular', 'TypeScript', '.NET', 'Docker'];",
+        '}'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm">// Enterprise Web UI (Angular)</span>',
+        '@<span class="tok-fn">Component</span>({',
+        '  <span class="tok-prop">selector</span>: <span class="tok-str">\'app-profile\'</span>,',
+        '  <span class="tok-prop">standalone</span>: <span class="tok-kw">true</span>',
+        '})',
+        '<span class="tok-kw">export class</span> <span class="tok-type">ProfileComponent</span> {',
+        '  <span class="tok-kw">readonly</span> role = <span class="tok-str">\'Full Stack Developer &amp; Analyst\'</span>;',
+        '  <span class="tok-kw">readonly</span> mobility = <span class="tok-str">\'Nazionale / Remoto\'</span>;',
+        '  <span class="tok-kw">readonly</span> skills = [<span class="tok-str">\'Angular\'</span>, <span class="tok-str">\'TypeScript\'</span>, <span class="tok-str">\'.NET\'</span>, <span class="tok-str">\'Docker\'</span>];',
+        '}'
+      ].join('\n')
+    },
+    typescript: {
+      file: 'profile.types.ts',
+      mode: 'TypeScript',
+      raw: [
+        '// Strong Typing & Clean Contracts (TypeScript)',
+        'export interface TechProfile {',
+        '  name: string;',
+        "  languages: ('C#' | 'Python' | 'TypeScript')[];",
+        "  frameworks: ('React' | 'Angular' | '.NET')[];",
+        '  aiCertified: boolean;',
+        "  contact: 'luca.chiarenza@live.com';",
+        '  remoteReady: boolean;',
+        '  experienceYears: number;',
+        '}'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm">// Strong Typing &amp; Clean Contracts (TypeScript)</span>',
+        '<span class="tok-kw">export interface</span> <span class="tok-type">TechProfile</span> {',
+        '  <span class="tok-prop">name</span>: <span class="tok-type">string</span>;',
+        '  <span class="tok-prop">languages</span>: (<span class="tok-str">\'C#\'</span> | <span class="tok-str">\'Python\'</span> | <span class="tok-str">\'TypeScript\'</span>)[];',
+        '  <span class="tok-prop">frameworks</span>: (<span class="tok-str">\'React\'</span> | <span class="tok-str">\'Angular\'</span> | <span class="tok-str">\'.NET\'</span>)[];',
+        '  <span class="tok-prop">aiCertified</span>: <span class="tok-type">boolean</span>;',
+        '  <span class="tok-prop">contact</span>: <span class="tok-str">\'luca.chiarenza@live.com\'</span>;',
+        '  <span class="tok-prop">remoteReady</span>: <span class="tok-type">boolean</span>;',
+        '  <span class="tok-prop">experienceYears</span>: <span class="tok-type">number</span>;',
+        '}'
+      ].join('\n')
+    }
+  };
+
+  let activeLang = null;
+  let isPanelOpen = false;
+  let typingTimer = null;
+  let activeToken = 0;
+
+  function getElements() {
+    const ideWindow = document.getElementById('ideWorkspace') || document.querySelector('.ide-window');
+    if (!ideWindow) return null;
+    return {
+      ideWindow,
+      codeEl: ideWindow.querySelector('#ideCodeContent') || ideWindow.querySelector('.ide-code'),
+      gutterEl: ideWindow.querySelector('#ideGutter') || ideWindow.querySelector('.ide-gutter'),
+      breadcrumbEl: ideWindow.querySelector('#ideBreadcrumb') || ideWindow.querySelector('.ide-breadcrumb'),
+      breadcrumbFileEl: ideWindow.querySelector('#ideBreadcrumbFile') || null,
+      editorBody: ideWindow.querySelector('.ide-editor-body'),
+      statusLangEl: document.getElementById('ideStatusLang'),
+      statusThemeEl: document.getElementById('ideStatusTheme'),
+      cursorPosEl: document.getElementById('ideCursorPos')
+    };
+  }
+
+  function renderGutter(gutterEl, lineCount) {
+    if (!gutterEl) return;
+    const total = Math.max(TARGET_LINES, lineCount || 0);
+    gutterEl.textContent = Array.from({ length: total }, (_, i) => i + 1).join('\n');
+  }
+
+  function updateCursor(cursorPosEl, text) {
+    if (!cursorPosEl) return;
+    const parts = (text || '').split('\n');
+    cursorPosEl.textContent = `Ln ${parts.length}, Col ${parts[parts.length - 1].length + 1}`;
+  }
+
+  function stopTyping() {
+    if (typingTimer !== null) {
+      clearTimeout(typingTimer);
+      typingTimer = null;
+    }
+    activeToken += 1;
+  }
+
+  function renderDefaultEmptyLines(els) {
+    if (!els) return;
+    const def = snippets.default;
+    if (els.breadcrumbFileEl) els.breadcrumbFileEl.textContent = def.file;
+    if (els.statusLangEl) els.statusLangEl.textContent = def.mode;
+    if (els.codeEl) els.codeEl.textContent = def.raw;
+    renderGutter(els.gutterEl, TARGET_LINES);
+    updateCursor(els.cursorPosEl, '');
+  }
+
+  function setPanelOpen(els, open) {
+    if (!els) return;
+    isPanelOpen = Boolean(open);
+    els.ideWindow.classList.toggle('is-open', isPanelOpen);
+    if (els.breadcrumbEl) { els.breadcrumbEl.hidden = false; els.breadcrumbEl.style.display = 'flex'; }
+    if (els.editorBody) { els.editorBody.hidden = false; els.editorBody.style.display = 'flex'; }
+    if (!isPanelOpen) {
+      stopTyping();
+      activeLang = null;
+      document.querySelectorAll('.ide-tab').forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      renderDefaultEmptyLines(els);
+    }
+  }
+
+  function resolveLangKey(tab) {
+    const explicit = (tab.dataset.lang || '').toLowerCase().trim();
+    if (snippets[explicit]) return explicit;
+    return 'csharp';
+  }
+
+  function typeSnippet(els, tab, langKey) {
+    const snippet = snippets[langKey] || snippets.csharp;
+    const raw = snippet.raw.split('\n').slice(0, TARGET_LINES).join('\n');
+    const html = snippet.html.split('\n').slice(0, TARGET_LINES).join('\n');
+
+    stopTyping();
+    const token = activeToken;
+    activeLang = langKey;
+
+    setPanelOpen(els, true);
+    if (els.breadcrumbFileEl) els.breadcrumbFileEl.textContent = tab.dataset.file || snippet.file;
+    if (els.statusLangEl) els.statusLangEl.textContent = tab.dataset.mode || snippet.mode;
+    if (els.codeEl) els.codeEl.textContent = '';
+    renderGutter(els.gutterEl, TARGET_LINES);
+    updateCursor(els.cursorPosEl, '');
+
+    let index = 0;
+
+    function step() {
+      if (token !== activeToken) return;
+
+      if (index >= raw.length) {
+        if (els.codeEl) els.codeEl.innerHTML = html;
+        renderGutter(els.gutterEl, TARGET_LINES);
+        updateCursor(els.cursorPosEl, raw);
+        typingTimer = null;
+        return;
+      }
+      index += 1;
+      const currentRaw = raw.slice(0, index);
+      if (els.codeEl) els.codeEl.textContent = currentRaw;
+      renderGutter(els.gutterEl, Math.max(TARGET_LINES, currentRaw.split('\n').length));
+      updateCursor(els.cursorPosEl, currentRaw);
+      typingTimer = setTimeout(step, 12);
+    }
+    step();
+  }
+
+  // Event delegation su document: funziona anche se i tab vengono re-renderizzati o caricati tardi
+  document.addEventListener('click', (event) => {
+    const tab = event.target.closest('button[type="button"].ide-tab, .ide-tab');
+    if (!tab) return;
+
+    const els = getElements();
+    if (!els) return;
+
+    const langKey = resolveLangKey(tab);
+
+    if (isPanelOpen && activeLang === langKey) {
+      setPanelOpen(els, false);
+      return;
+    }
+
+    document.querySelectorAll('.ide-tab').forEach((t) => {
+      const isSelected = t === tab;
+      t.classList.toggle('active', isSelected);
+      t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
+
+    typeSnippet(els, tab, langKey);
+  });
+
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest('#ideCopyBtn');
+    if (!btn) return;
+    const raw = (activeLang && snippets[activeLang] && snippets[activeLang].raw) || '';
+    if (raw && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(raw).then(() => {
+        if (typeof showToast === 'function') {
+          showToast('Snippet copiato negli appunti!', 'success', 2400);
+        }
+      }).catch(() => {});
+    }
+  });
+
+  function syncStatusTheme() {
+    const els = getElements();
+    if (!els || !els.statusThemeEl) return;
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    els.statusThemeEl.textContent = theme === 'light' ? 'Light+' : 'Dark+';
+  }
+
+  const themeObserver = new MutationObserver(syncStatusTheme);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  syncStatusTheme();
+
+  // Stato iniziale chiuso senza nascondere in modo permanente
+  const initialEls = getElements();
+  if (initialEls) {
+    setPanelOpen(initialEls, false);
+  }
 })();

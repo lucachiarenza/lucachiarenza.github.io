@@ -1540,188 +1540,6 @@ if (contactForm) {
   computeActiveSection();
 })();
 
-
-/* --- VS Code IDE Workspace & Status Bar --- */
-(function initIdeWorkspace() {
-  const tabs = document.querySelectorAll('.ide-tab');
-  const codeEl = document.getElementById('ideCodeContent');
-  const gutterEl = document.getElementById('ideGutter');
-  const bcFileEl = document.getElementById('ideBreadcrumbFile');
-  const copyBtn = document.getElementById('ideCopyBtn');
-  const statusLangEl = document.getElementById('ideStatusLang');
-  const statusThemeEl = document.getElementById('ideStatusTheme');
-  const cursorPosEl = document.getElementById('ideCursorPos');
-
-  if (!tabs.length || !codeEl || !gutterEl) return;
-
-  const snippets = {
-    csharp: {
-      raw: `// .NET Enterprise & Industrial Automation
-public sealed class DeveloperProfile
-{
-    public string Name => "Luca Chiarenza";
-    public int YearsOfExperience => 25;
-    public string[] CoreStack => ["C#", ".NET", "SQL Server", "Docker"];
-
-    public Solution BuildEnterpriseApp(Requirements req)
-        => Architecture.Design(req).WithAI("RAG & Multi-Agent");
-}`,
-      html: `<span class="tok-comm">// .NET Enterprise &amp; Industrial Automation</span>
-<span class="tok-kw">public sealed class</span> <span class="tok-type">DeveloperProfile</span>
-{
-    <span class="tok-kw">public string</span> <span class="tok-prop">Name</span> =&gt; <span class="tok-str">"Luca Chiarenza"</span>;
-    <span class="tok-kw">public int</span> <span class="tok-prop">YearsOfExperience</span> =&gt; <span class="tok-num">25</span>;
-    <span class="tok-kw">public string</span>[] <span class="tok-prop">CoreStack</span> =&gt; [<span class="tok-str">"C#"</span>, <span class="tok-str">".NET"</span>, <span class="tok-str">"SQL Server"</span>, <span class="tok-str">"Docker"</span>];
-
-    <span class="tok-kw">public</span> <span class="tok-type">Solution</span> <span class="tok-fn">BuildEnterpriseApp</span>(<span class="tok-type">Requirements</span> req)
-        =&gt; <span class="tok-type">Architecture</span>.<span class="tok-fn">Design</span>(req).<span class="tok-fn">WithAI</span>(<span class="tok-str">"RAG &amp; Multi-Agent"</span>);
-}`
-    },
-    python: {
-      raw: `# AI Solutions Architect — RAG & Multi-Agent Pipeline
-class AgenticWorkflow:
-    def __init__(self, architect: str = "Luca Chiarenza"):
-        self.architect = architect
-        self.stack = ["Python", "RAG", "AI Agents", "Data Science"]
-
-    def run(self, query: str) -> dict:
-        context = self.retrieve_enterprise_docs(query)
-        return {"status": "ready", "verified": True, "context": context}`,
-      html: `<span class="tok-comm"># AI Solutions Architect — RAG &amp; Multi-Agent Pipeline</span>
-<span class="tok-kw">class</span> <span class="tok-type">AgenticWorkflow</span>:
-    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(self, architect: <span class="tok-type">str</span> = <span class="tok-str">"Luca Chiarenza"</span>):
-        self.architect = architect
-        self.stack = [<span class="tok-str">"Python"</span>, <span class="tok-str">"RAG"</span>, <span class="tok-str">"AI Agents"</span>, <span class="tok-str">"Data Science"</span>]
-
-    <span class="tok-kw">def</span> <span class="tok-fn">run</span>(self, query: <span class="tok-type">str</span>) -&gt; <span class="tok-type">dict</span>:
-        context = self.<span class="tok-fn">retrieve_enterprise_docs</span>(query)
-        <span class="tok-kw">return</span> {<span class="tok-str">"status"</span>: <span class="tok-str">"ready"</span>, <span class="tok-str">"verified"</span>: <span class="tok-kw">True</span>, <span class="tok-str">"context"</span>: context}`
-    },
-    react: {
-      raw: `// Modern Frontend & Dashboards (React + TypeScript)
-import React from 'react';
-
-export const Portfolio: React.FC = () => (
-  <Workspace theme="adaptive" experience="25+ years">
-    <Service title="Desktop & Web Enterprise" stack={[".NET", "React"]} />
-    <Service title="AI-First Adoption" stack={["RAG", "Multi-Agent"]} />
-  </Workspace>
-);`,
-      html: `<span class="tok-comm">// Modern Frontend &amp; Dashboards (React + TypeScript)</span>
-<span class="tok-kw">import</span> React <span class="tok-kw">from</span> <span class="tok-str">'react'</span>;
-
-<span class="tok-kw">export const</span> <span class="tok-type">Portfolio</span>: React.<span class="tok-type">FC</span> = () =&gt; (
-  &lt;<span class="tok-type">Workspace</span> <span class="tok-prop">theme</span>=<span class="tok-str">"adaptive"</span> <span class="tok-prop">experience</span>=<span class="tok-str">"25+ years"</span>&gt;
-    &lt;<span class="tok-type">Service</span> <span class="tok-prop">title</span>=<span class="tok-str">"Desktop &amp; Web Enterprise"</span> <span class="tok-prop">stack</span>={[<span class="tok-str">".NET"</span>, <span class="tok-str">"React"</span>]} /&gt;
-    &lt;<span class="tok-type">Service</span> <span class="tok-prop">title</span>=<span class="tok-str">"AI-First Adoption"</span> <span class="tok-prop">stack</span>={[<span class="tok-str">"RAG"</span>, <span class="tok-str">"Multi-Agent"</span>]} /&gt;
-  &lt;/<span class="tok-type">Workspace</span>&gt;
-);`
-    },
-    angular: {
-      raw: `// Enterprise Web UI (Angular)
-@Component({
-  selector: 'app-profile',
-  standalone: true
-})
-export class ProfileComponent {
-  readonly role = 'Full Stack Developer & Analyst';
-  readonly mobility = 'Nazionale / Remoto';
-  readonly skills = ['Angular', 'TypeScript', '.NET', 'Docker'];
-}`,
-      html: `<span class="tok-comm">// Enterprise Web UI (Angular)</span>
-@<span class="tok-fn">Component</span>({
-  <span class="tok-prop">selector</span>: <span class="tok-str">'app-profile'</span>,
-  <span class="tok-prop">standalone</span>: <span class="tok-kw">true</span>
-})
-<span class="tok-kw">export class</span> <span class="tok-type">ProfileComponent</span> {
-  <span class="tok-kw">readonly</span> role = <span class="tok-str">'Full Stack Developer &amp; Analyst'</span>;
-  <span class="tok-kw">readonly</span> mobility = <span class="tok-str">'Nazionale / Remoto'</span>;
-  <span class="tok-kw">readonly</span> skills = [<span class="tok-str">'Angular'</span>, <span class="tok-str">'TypeScript'</span>, <span class="tok-str">'.NET'</span>, <span class="tok-str">'Docker'</span>];
-}`
-    },
-    typescript: {
-      raw: `// Strong Typing & Clean Contracts (TypeScript)
-export interface TechProfile {
-  name: string;
-  languages: ('C#' | 'Python' | 'TypeScript')[];
-  frameworks: ('React' | 'Angular' | '.NET')[];
-  aiCertified: boolean;
-  contact: 'luca.chiarenza@live.com';
-}`,
-      html: `<span class="tok-comm">// Strong Typing &amp; Clean Contracts (TypeScript)</span>
-<span class="tok-kw">export interface</span> <span class="tok-type">TechProfile</span> {
-  <span class="tok-prop">name</span>: <span class="tok-type">string</span>;
-  <span class="tok-prop">languages</span>: (<span class="tok-str">'C#'</span> | <span class="tok-str">'Python'</span> | <span class="tok-str">'TypeScript'</span>)[];
-  <span class="tok-prop">frameworks</span>: (<span class="tok-str">'React'</span> | <span class="tok-str">'Angular'</span> | <span class="tok-str">'.NET'</span>)[];
-  <span class="tok-prop">aiCertified</span>: <span class="tok-type">boolean</span>;
-  <span class="tok-prop">contact</span>: <span class="tok-str">'luca.chiarenza@live.com'</span>;
-}`
-    }
-  };
-
-  let activeLang = 'csharp';
-
-  function renderLanguage(langKey) {
-    const data = snippets[langKey] || snippets.csharp;
-    activeLang = langKey;
-    codeEl.innerHTML = data.html;
-    const lineCount = data.raw.split('\n').length;
-    gutterEl.textContent = Array.from({ length: lineCount }, (_, i) => i + 1).join('\n');
-
-    tabs.forEach((t) => {
-      const isActive = t.dataset.lang === langKey;
-      t.classList.toggle('active', isActive);
-      t.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      if (isActive) {
-        if (bcFileEl) bcFileEl.textContent = t.dataset.file || 'Program.cs';
-        if (statusLangEl) statusLangEl.textContent = t.dataset.mode || 'C# (.NET)';
-      }
-    });
-  }
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => renderLanguage(tab.dataset.lang));
-  });
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      const raw = (snippets[activeLang] && snippets[activeLang].raw) || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(raw).then(() => {
-          showToast(getI18nText('ide.copied', 'Snippet copiato negli appunti!'), 'success', 2400);
-        }).catch(() => {});
-      }
-    });
-  }
-
-  window.lcRefreshIdeLabels = () => {
-    if (copyBtn) {
-      copyBtn.title = getI18nText('ide.copy', 'Copia codice');
-    }
-  };
-
-  function syncStatusTheme() {
-    if (!statusThemeEl) return;
-    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-    statusThemeEl.textContent = theme === 'light' ? 'Light+' : 'Dark+';
-  }
-
-  const themeObserver = new MutationObserver(syncStatusTheme);
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  syncStatusTheme();
-
-  function updateCursorPos() {
-    if (!cursorPosEl) return;
-    const ln = Math.max(1, Math.floor(window.scrollY / 22) + 1);
-    cursorPosEl.textContent = `Ln ${ln}, Col 1`;
-  }
-
-  window.addEventListener('scroll', updateCursorPos, { passive: true });
-  updateCursorPos();
-
-  renderLanguage('csharp');
-})();
-
 /* --- Timeline Accordion: articoli compressi di default, espansione con transizione 10% -> 100% --- */
 (function initTimelineAccordion() {
   const items = Array.from(document.querySelectorAll('#esperienza .timeline-item'));
@@ -1771,4 +1589,357 @@ export interface TechProfile {
       }
     });
   });
+})();
+
+
+/* --- ShinyStat: verifica, centratura e supporto caricamento script --- */
+(function initShinyStatSupport() {
+  const shinystatSlot = document.querySelector('.shinystat-slot');
+  if (!shinystatSlot) return;
+
+  const centerChildren = () => {
+    shinystatSlot.style.display = 'flex';
+    shinystatSlot.style.justifyContent = 'center';
+    shinystatSlot.style.alignItems = 'center';
+    shinystatSlot.style.marginLeft = 'auto';
+    shinystatSlot.style.marginRight = 'auto';
+    Array.from(shinystatSlot.children).forEach((child) => {
+      if (child.tagName === 'SCRIPT') return;
+      child.style.marginLeft = 'auto';
+      child.style.marginRight = 'auto';
+      if (child.tagName === 'IMG') {
+        child.style.display = 'block';
+      }
+    });
+  };
+
+  centerChildren();
+  const observer = new MutationObserver(centerChildren);
+  observer.observe(shinystatSlot, { childList: true, subtree: true });
+
+  window.lcShinyStat = {
+    isLoaded: () => Boolean(document.querySelector('script[src*="codice.shinystat.com"]')),
+    slot: shinystatSlot,
+    recenter: centerChildren
+  };
+})();
+
+/* --- IDE Workspace & Typewriter (10 righe) --- */
+(function initIdeWorkspaceTypewriter() {
+  const TARGET_LINES = 10;
+
+  const snippets = {
+    default: {
+      file: '',
+      mode: 'Plain Text',
+      raw: ['','','','','','','','','',''].join('\n'),
+      html: ['','','','','','','','','',''].join('\n')
+    },
+    csharp: {
+      file: 'Program.cs',
+      mode: 'C# (.NET)',
+      raw: [
+        '// .NET Enterprise & Industrial Automation',
+        'public sealed class DeveloperProfile',
+        '{',
+        '    public string Name => "Luca Chiarenza";',
+        '    public int YearsOfExperience => 25;',
+        '    public string[] CoreStack => ["C#", ".NET", "SQL Server", "Docker"];',
+        '    public Solution BuildEnterpriseApp(Requirements req)',
+        '        => Architecture.Design(req).WithAI("RAG & Multi-Agent");',
+        '    public bool ReadyForScale => true;',
+        '}'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm">// .NET Enterprise &amp; Industrial Automation</span>',
+        '<span class="tok-kw">public sealed class</span> <span class="tok-type">DeveloperProfile</span>',
+        '{',
+        '    <span class="tok-kw">public string</span> <span class="tok-prop">Name</span> =&gt; <span class="tok-str">"Luca Chiarenza"</span>;',
+        '    <span class="tok-kw">public int</span> <span class="tok-prop">YearsOfExperience</span> =&gt; <span class="tok-num">25</span>;',
+        '    <span class="tok-kw">public string</span>[] <span class="tok-prop">CoreStack</span> =&gt; [<span class="tok-str">"C#"</span>, <span class="tok-str">".NET"</span>, <span class="tok-str">"SQL Server"</span>, <span class="tok-str">"Docker"</span>];',
+        '    <span class="tok-kw">public</span> <span class="tok-type">Solution</span> <span class="tok-fn">BuildEnterpriseApp</span>(<span class="tok-type">Requirements</span> req)',
+        '        =&gt; <span class="tok-type">Architecture</span>.<span class="tok-fn">Design</span>(req).<span class="tok-fn">WithAI</span>(<span class="tok-str">"RAG &amp; Multi-Agent"</span>);',
+        '    <span class="tok-kw">public bool</span> <span class="tok-prop">ReadyForScale</span> =&gt; <span class="tok-kw">true</span>;',
+        '}'
+      ].join('\n')
+    },
+    python: {
+      file: 'agent_pipeline.py',
+      mode: 'Python (AI / RAG)',
+      raw: [
+        '# AI Solutions Architect — RAG & Multi-Agent Pipeline',
+        'class AgenticWorkflow:',
+        '    def __init__(self, architect: str = "Luca Chiarenza"):',
+        '        self.architect = architect',
+        '        self.stack = ["Python", "RAG", "AI Agents", "Data Science"]',
+        '    def run(self, query: str) -> dict:',
+        '        context = self.retrieve_enterprise_docs(query)',
+        '        return {"status": "ready", "verified": True, "context": context}',
+        '    def health(self) -> str:',
+        '        return "ok"'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm"># AI Solutions Architect — RAG &amp; Multi-Agent Pipeline</span>',
+        '<span class="tok-kw">class</span> <span class="tok-type">AgenticWorkflow</span>:',
+        '    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(self, architect: <span class="tok-type">str</span> = <span class="tok-str">"Luca Chiarenza"</span>):',
+        '        self.architect = architect',
+        '        self.stack = [<span class="tok-str">"Python"</span>, <span class="tok-str">"RAG"</span>, <span class="tok-str">"AI Agents"</span>, <span class="tok-str">"Data Science"</span>]',
+        '    <span class="tok-kw">def</span> <span class="tok-fn">run</span>(self, query: <span class="tok-type">str</span>) -&gt; <span class="tok-type">dict</span>:',
+        '        context = self.<span class="tok-fn">retrieve_enterprise_docs</span>(query)',
+        '        <span class="tok-kw">return</span> {<span class="tok-str">"status"</span>: <span class="tok-str">"ready"</span>, <span class="tok-str">"verified"</span>: <span class="tok-kw">True</span>, <span class="tok-str">"context"</span>: context}',
+        '    <span class="tok-kw">def</span> <span class="tok-fn">health</span>(self) -&gt; <span class="tok-type">str</span>:',
+        '        <span class="tok-kw">return</span> <span class="tok-str">"ok"</span>'
+      ].join('\n')
+    },
+    react: {
+      file: 'Portfolio.tsx',
+      mode: 'React (TSX)',
+      raw: [
+        '// Modern Frontend & Dashboards (React + TypeScript)',
+        "import React from 'react';",
+        'export const Portfolio: React.FC = () => (',
+        '  <Workspace theme="adaptive" experience="25+ years">',
+        '    <Service title="Desktop & Web Enterprise" stack={[".NET", "React"]} />',
+        '    <Service title="AI-First Adoption" stack={["RAG", "Multi-Agent"]} />',
+        '    <Status ready={true} />',
+        '  </Workspace>',
+        ');',
+        '// End of component'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm">// Modern Frontend &amp; Dashboards (React + TypeScript)</span>',
+        '<span class="tok-kw">import</span> React <span class="tok-kw">from</span> <span class="tok-str">\'react\'</span>;',
+        '<span class="tok-kw">export const</span> <span class="tok-type">Portfolio</span>: React.<span class="tok-type">FC</span> = () =&gt; (',
+        '  &lt;<span class="tok-type">Workspace</span> <span class="tok-prop">theme</span>=<span class="tok-str">"adaptive"</span> <span class="tok-prop">experience</span>=<span class="tok-str">"25+ years"</span>&gt;',
+        '    &lt;<span class="tok-type">Service</span> <span class="tok-prop">title</span>=<span class="tok-str">"Desktop &amp; Web Enterprise"</span> <span class="tok-prop">stack</span>={[<span class="tok-str">".NET"</span>, <span class="tok-str">"React"</span>]} /&gt;',
+        '    &lt;<span class="tok-type">Service</span> <span class="tok-prop">title</span>=<span class="tok-str">"AI-First Adoption"</span> <span class="tok-prop">stack</span>={[<span class="tok-str">"RAG"</span>, <span class="tok-str">"Multi-Agent"</span>]} /&gt;',
+        '    &lt;<span class="tok-type">Status</span> <span class="tok-prop">ready</span>={<span class="tok-kw">true</span>} /&gt;',
+        '  &lt;/<span class="tok-type">Workspace</span>&gt;',
+        ');',
+        '<span class="tok-comm">// End of component</span>'
+      ].join('\n')
+    },
+    angular: {
+      file: 'profile.component.ts',
+      mode: 'Angular',
+      raw: [
+        '// Enterprise Web UI (Angular)',
+        "@Component({",
+        "  selector: 'app-profile',",
+        '  standalone: true',
+        '})',
+        'export class ProfileComponent {',
+        "  readonly role = 'Full Stack Developer & Analyst';",
+        "  readonly mobility = 'Nazionale / Remoto';",
+        "  readonly skills = ['Angular', 'TypeScript', '.NET', 'Docker'];",
+        '}'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm">// Enterprise Web UI (Angular)</span>',
+        '@<span class="tok-fn">Component</span>({',
+        '  <span class="tok-prop">selector</span>: <span class="tok-str">\'app-profile\'</span>,',
+        '  <span class="tok-prop">standalone</span>: <span class="tok-kw">true</span>',
+        '})',
+        '<span class="tok-kw">export class</span> <span class="tok-type">ProfileComponent</span> {',
+        '  <span class="tok-kw">readonly</span> role = <span class="tok-str">\'Full Stack Developer &amp; Analyst\'</span>;',
+        '  <span class="tok-kw">readonly</span> mobility = <span class="tok-str">\'Nazionale / Remoto\'</span>;',
+        '  <span class="tok-kw">readonly</span> skills = [<span class="tok-str">\'Angular\'</span>, <span class="tok-str">\'TypeScript\'</span>, <span class="tok-str">\'.NET\'</span>, <span class="tok-str">\'Docker\'</span>];',
+        '}'
+      ].join('\n')
+    },
+    typescript: {
+      file: 'profile.types.ts',
+      mode: 'TypeScript',
+      raw: [
+        '// Strong Typing & Clean Contracts (TypeScript)',
+        'export interface TechProfile {',
+        '  name: string;',
+        "  languages: ('C#' | 'Python' | 'TypeScript')[];",
+        "  frameworks: ('React' | 'Angular' | '.NET')[];",
+        '  aiCertified: boolean;',
+        "  contact: 'luca.chiarenza@live.com';",
+        '  remoteReady: boolean;',
+        '  experienceYears: number;',
+        '}'
+      ].join('\n'),
+      html: [
+        '<span class="tok-comm">// Strong Typing &amp; Clean Contracts (TypeScript)</span>',
+        '<span class="tok-kw">export interface</span> <span class="tok-type">TechProfile</span> {',
+        '  <span class="tok-prop">name</span>: <span class="tok-type">string</span>;',
+        '  <span class="tok-prop">languages</span>: (<span class="tok-str">\'C#\'</span> | <span class="tok-str">\'Python\'</span> | <span class="tok-str">\'TypeScript\'</span>)[];',
+        '  <span class="tok-prop">frameworks</span>: (<span class="tok-str">\'React\'</span> | <span class="tok-str">\'Angular\'</span> | <span class="tok-str">\'.NET\'</span>)[];',
+        '  <span class="tok-prop">aiCertified</span>: <span class="tok-type">boolean</span>;',
+        '  <span class="tok-prop">contact</span>: <span class="tok-str">\'luca.chiarenza@live.com\'</span>;',
+        '  <span class="tok-prop">remoteReady</span>: <span class="tok-type">boolean</span>;',
+        '  <span class="tok-prop">experienceYears</span>: <span class="tok-type">number</span>;',
+        '}'
+      ].join('\n')
+    }
+  };
+
+  let activeLang = null;
+  let isPanelOpen = false;
+  let typingTimer = null;
+  let activeToken = 0;
+
+  function getElements() {
+    const ideWindow = document.getElementById('ideWorkspace') || document.querySelector('.ide-window');
+    if (!ideWindow) return null;
+    return {
+      ideWindow,
+      codeEl: ideWindow.querySelector('#ideCodeContent') || ideWindow.querySelector('.ide-code'),
+      gutterEl: ideWindow.querySelector('#ideGutter') || ideWindow.querySelector('.ide-gutter'),
+      breadcrumbEl: ideWindow.querySelector('#ideBreadcrumb') || ideWindow.querySelector('.ide-breadcrumb'),
+      breadcrumbFileEl: ideWindow.querySelector('#ideBreadcrumbFile') || null,
+      editorBody: ideWindow.querySelector('.ide-editor-body'),
+      statusLangEl: document.getElementById('ideStatusLang'),
+      statusThemeEl: document.getElementById('ideStatusTheme'),
+      cursorPosEl: document.getElementById('ideCursorPos')
+    };
+  }
+
+  function renderGutter(gutterEl, lineCount) {
+    if (!gutterEl) return;
+    const total = Math.max(TARGET_LINES, lineCount || 0);
+    gutterEl.textContent = Array.from({ length: total }, (_, i) => i + 1).join('\n');
+  }
+
+  function updateCursor(cursorPosEl, text) {
+    if (!cursorPosEl) return;
+    const parts = (text || '').split('\n');
+    cursorPosEl.textContent = `Ln ${parts.length}, Col ${parts[parts.length - 1].length + 1}`;
+  }
+
+  function stopTyping() {
+    if (typingTimer !== null) {
+      clearTimeout(typingTimer);
+      typingTimer = null;
+    }
+    activeToken += 1;
+  }
+
+  function renderDefaultEmptyLines(els) {
+    if (!els) return;
+    const def = snippets.default;
+    if (els.breadcrumbFileEl) els.breadcrumbFileEl.textContent = def.file;
+    if (els.statusLangEl) els.statusLangEl.textContent = def.mode;
+    if (els.codeEl) els.codeEl.textContent = def.raw;
+    renderGutter(els.gutterEl, TARGET_LINES);
+    updateCursor(els.cursorPosEl, '');
+  }
+
+  function setPanelOpen(els, open) {
+    if (!els) return;
+    isPanelOpen = Boolean(open);
+    els.ideWindow.classList.toggle('is-open', isPanelOpen);
+    if (els.breadcrumbEl) { els.breadcrumbEl.hidden = false; els.breadcrumbEl.style.display = 'flex'; }
+    if (els.editorBody) { els.editorBody.hidden = false; els.editorBody.style.display = 'flex'; }
+    if (!isPanelOpen) {
+      stopTyping();
+      activeLang = null;
+      document.querySelectorAll('.ide-tab').forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      renderDefaultEmptyLines(els);
+    }
+  }
+
+  function resolveLangKey(tab) {
+    const explicit = (tab.dataset.lang || '').toLowerCase().trim();
+    if (snippets[explicit]) return explicit;
+    return 'csharp';
+  }
+
+  function typeSnippet(els, tab, langKey) {
+    const snippet = snippets[langKey] || snippets.csharp;
+    const raw = snippet.raw.split('\n').slice(0, TARGET_LINES).join('\n');
+    const html = snippet.html.split('\n').slice(0, TARGET_LINES).join('\n');
+
+    stopTyping();
+    const token = activeToken;
+    activeLang = langKey;
+
+    setPanelOpen(els, true);
+    if (els.breadcrumbFileEl) els.breadcrumbFileEl.textContent = tab.dataset.file || snippet.file;
+    if (els.statusLangEl) els.statusLangEl.textContent = tab.dataset.mode || snippet.mode;
+    if (els.codeEl) els.codeEl.textContent = '';
+    renderGutter(els.gutterEl, TARGET_LINES);
+    updateCursor(els.cursorPosEl, '');
+
+    let index = 0;
+
+    function step() {
+      if (token !== activeToken) return;
+
+      if (index >= raw.length) {
+        if (els.codeEl) els.codeEl.innerHTML = html;
+        renderGutter(els.gutterEl, TARGET_LINES);
+        updateCursor(els.cursorPosEl, raw);
+        typingTimer = null;
+        return;
+      }
+      index += 1;
+      const currentRaw = raw.slice(0, index);
+      if (els.codeEl) els.codeEl.textContent = currentRaw;
+      renderGutter(els.gutterEl, Math.max(TARGET_LINES, currentRaw.split('\n').length));
+      updateCursor(els.cursorPosEl, currentRaw);
+      typingTimer = setTimeout(step, 12);
+    }
+    step();
+  }
+
+  // Event delegation su document: funziona anche se i tab vengono re-renderizzati o caricati tardi
+  document.addEventListener('click', (event) => {
+    const tab = event.target.closest('button[type="button"].ide-tab, .ide-tab');
+    if (!tab) return;
+
+    const els = getElements();
+    if (!els) return;
+
+    const langKey = resolveLangKey(tab);
+
+    if (isPanelOpen && activeLang === langKey) {
+      setPanelOpen(els, false);
+      return;
+    }
+
+    document.querySelectorAll('.ide-tab').forEach((t) => {
+      const isSelected = t === tab;
+      t.classList.toggle('active', isSelected);
+      t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
+
+    typeSnippet(els, tab, langKey);
+  });
+
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest('#ideCopyBtn');
+    if (!btn) return;
+    const raw = (activeLang && snippets[activeLang] && snippets[activeLang].raw) || '';
+    if (raw && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(raw).then(() => {
+        if (typeof showToast === 'function') {
+          showToast('Snippet copiato negli appunti!', 'success', 2400);
+        }
+      }).catch(() => {});
+    }
+  });
+
+  function syncStatusTheme() {
+    const els = getElements();
+    if (!els || !els.statusThemeEl) return;
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    els.statusThemeEl.textContent = theme === 'light' ? 'Light+' : 'Dark+';
+  }
+
+  const themeObserver = new MutationObserver(syncStatusTheme);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  syncStatusTheme();
+
+  // Stato iniziale chiuso senza nascondere in modo permanente
+  const initialEls = getElements();
+  if (initialEls) {
+    setPanelOpen(initialEls, false);
+  }
 })();
